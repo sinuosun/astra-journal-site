@@ -1,5 +1,6 @@
 // One stroke scale for the navigation, controls and metadata.
 const paths={
+ gallery:'M3 4h18v16H3Z M3 16l5-5 5 5 3-3 5 5 M17 9a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 1 1 3.4 0',
  宇宙:'M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM4 13C-7 26 31 3 20 9',
  设计:'M3 21l5-1 13-13-4-4L4 16zM14 6l4 4M4 16l4 4M14 20h7',
  生活:'M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a3 3 0 1 1 0 6h-2M7 3v2m4-2v2m4-2v2',

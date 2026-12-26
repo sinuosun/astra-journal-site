@@ -1,6 +1,6 @@
 ;(() => {
 const drawer=matchMedia('(max-width: 860px)')
-const routes={home:'首页',archive:'文章归档',atlas:'观星台',saved:'我的星图',history:'阅读足迹'}
+const routes={home:'首页',archive:'文章归档',atlas:'观星台',saved:'我的星图',history:'阅读足迹',gallery:'个人画廊'}
 let page='',timer,selectedYear='',selectedTag='',ascending=false
 const shell=$('#subpage')
 const recent=()=>recentItems().filter(item=>Number.isFinite(item.at))
@@ -10,7 +10,7 @@ function notice(message){
  clearTimeout(timer);timer=setTimeout(()=>n.classList.remove('visible'),1800)
 }
 const navItem=(k,label)=>`<button class="destination" data-route="${k}" title="${label}" onclick="visit('${k}')">${icon(k)}<span>${label}</span><small></small></button>`
-$('#routes').innerHTML='<div class="navGroup">'+Object.entries(routes).slice(0,3).map(([k,t])=>navItem(k,t)).join('')+'</div><div class="navGroup"><label>我的书架</label>'+navItem('saved',routes.saved)+navItem('history',routes.history)+'</div><div class="navGroup" id="topics"><label>主题</label>'+categoryList.slice(1).map((t,i)=>`<button title="${escapeText(t)}" class="destination topic" data-tag="${i}" onclick="topic(${i})">${icon(Object.hasOwn(paths,t)?t:"stars")}<span>${escapeText(t)}</span><small>${posts.filter(p=>p[1]===t).length}</small></button>`).join('')+'</div>'
+$('#routes').innerHTML='<div class="navGroup">'+Object.entries(routes).slice(0,3).concat([['gallery',routes.gallery]]).map(([k,t])=>navItem(k,t)).join('')+'</div><div class="navGroup"><label>我的书架</label>'+navItem('saved',routes.saved)+navItem('history',routes.history)+'</div><div class="navGroup" id="topics"><label>主题</label>'+categoryList.slice(1).map((t,i)=>`<button title="${escapeText(t)}" class="destination topic" data-tag="${i}" onclick="topic(${i})">${icon(Object.hasOwn(paths,t)?t:"stars")}<span>${escapeText(t)}</span><small>${posts.filter(p=>p[1]===t).length}</small></button>`).join('')+'</div>'
 $('[data-route=archive] small').textContent=posts.length
 if(!/Mac|iPhone|iPad/.test(navigator.platform))$('.find kbd').textContent='Ctrl K'
 function updateRail(){
@@ -20,7 +20,7 @@ function updateRail(){
  const i=last?keys.indexOf(last.slug):-1
  $('#resume').innerHTML=i<0?'':`<button onclick="read(${i})">${icon('book')}<small>继续阅读</small><span>${escapeText(posts[i][0])}</span><b>${Math.round(get('read-'+last.slug)*100)}%</b></button>`
 }
-$('#dock').innerHTML=Object.keys(routes).map((key,i)=>'<button data-dest="'+key+'">'+icon(key)+['首页','归档','观星台','星图','足迹'][i]+'</button>').join('')
+$('#dock').innerHTML=['home','archive','atlas','gallery','saved'].map((key,i)=>'<button data-dest="'+key+'">'+icon(key)+['首页','归档','观星台','画廊','星图'][i]+'</button>').join('')
 for(const node of $$('#dock button'))node.onclick=()=>visit(node.dataset.dest)
 function focusRoute(){
  for(const node of $$('#dock button')){
@@ -103,6 +103,7 @@ function renderPage(){
  if(page==='archive')renderArchive()
  if(page==='saved'||page==='history')renderLibrary(shell,page)
  if(page==='atlas')renderAtlas(shell)
+ if(page==='gallery')renderExhibition(shell)
  if(page==='home')alignTab()
  document.title=page==='home'?'Astra · 星野手记':routes[page]+' · 星野手记'
  focusRoute();updateRail()
@@ -121,6 +122,7 @@ function fromURL(){
  if(location.hash.startsWith('#post/')){if(!page){page='home';focusRoute();updateRail()}return}
  let [route,tag]=location.hash.slice(1).split('/')
  try{tag=decodeURIComponent(tag||'')}catch{tag=''}
+ if(route==='gallery'&&page==='gallery'){renderExhibition(shell);return}
  if(page===(route||'home')&&(!tag||tag===selectedTag))return
  selectedTag=categoryList.includes(tag)?tag:''
  visit(route,!!selectedTag,true)
@@ -154,7 +156,7 @@ window.subscribe=()=>{
  }
 }
 document.addEventListener('keydown',e=>{
- if(e.metaKey||e.ctrlKey||e.altKey||modal.open||viewer.open||e.isComposing)return
+ if(e.metaKey||e.ctrlKey||e.altKey||modal.open||viewer.open||document.querySelector("dialog[open]")||e.isComposing)return
  if(e.key==='Tab'&&document.body.classList.contains('drawer-open')){
  const items=$$('#rail button').filter(el=>el.offsetWidth)
  if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus()}
@@ -165,6 +167,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='r')shufflePost()
  if(e.key==='d')switchNight()
 })
-$('#portal').innerHTML=`<button onclick="visit('atlas')"><span><em>Earth Archive</em><strong>回望地球</strong><small>从月球轨道到太阳系深处，四次回望我们的家。</small></span><b>${icon('atlas')} 进入观星台</b></button>`
+$('#portal').innerHTML=`<button class="ex-entry" onclick="visit('gallery')"><span><strong>个人画廊</strong><small>作品　 /　 相册　 /　 随笔</small></span><i>Gallery　↗</i></button><button onclick="visit('atlas')"><span><em>Earth Archive</em><strong>回望地球</strong><small>从月球轨道到太阳系深处，四次回望我们的家。</small></span><b>${icon('atlas')} 进入观星台</b></button>`
 fromURL()
 })()

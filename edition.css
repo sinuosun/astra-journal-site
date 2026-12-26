@@ -108,10 +108,10 @@ body.night{--stock:#101c21;--tile:#192a30;--line:#dae8eb26;--print:#f5efdb;--sof
 #resume button{width:100%;background:var(--tile);border-radius:9px;padding:13px 16px;font-size:14px;margin-top:19px;border:1px solid var(--line)}
 #resume button span{margin-right:auto;overflow:hidden;text-overflow:ellipsis}
 #resume button :is(small,b,svg){color:var(--rust)}
-#portal button{width:100%;background:linear-gradient(90deg,#06111fdf,transparent 85%),url(earth.jpg) center 53%/cover;color:white;display:flex;align-items:center;justify-content:space-between;border-radius:14px;text-align:left;padding:44px 5%;gap:20px}
-#portal strong{display:block;font:500 32px/1.8 var(--song);letter-spacing:.13em}
+#portal button:not(.ex-entry){width:100%;background:linear-gradient(90deg,#06111fdf,transparent 85%),url(earth.jpg) center 53%/cover;color:white;display:flex;align-items:center;justify-content:space-between;border-radius:14px;text-align:left;padding:44px 5%;gap:20px}
+#portal button:not(.ex-entry) strong{display:block;font:500 32px/1.8 var(--song);letter-spacing:.13em}
 #portal b{font:14px var(--sans);border-radius:25px;background:#091c2e88;border:1px solid #ffffff80;padding:12px 20px;transition:.3s}
-#portal button:hover b{background:#fff;color:#18313b}
+#portal button:not(.ex-entry):hover b{background:#fff;color:#18313b}
 #colophon{display:flex;gap:20px;margin-top:38px;border-top:1px solid var(--line);padding:24px 0 32px;font:12px var(--sans);color:var(--soft)}
 #colophon a,.subActions a{color:inherit;text-decoration:none}
 #colophon button,#order{margin-left:auto}
@@ -175,7 +175,7 @@ body.night .lib-page{--lib-dim:var(--soft)}
  #canvasBox .credit{bottom:11px;right:15px;font-size:10px}
  .museum{left:12px;top:12px;right:auto}
  #stars .star{width:40px;height:40px}
- #portal button{align-items:flex-start;flex-direction:column;padding:28px}
+ #portal button:not(.ex-entry){align-items:flex-start;flex-direction:column;padding:28px}
  .facets{gap:5px}
  .facets select,#order,.bordered{font-size:12px;padding:10px}
  #order svg{display:none}

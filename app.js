@@ -310,6 +310,7 @@ stage.onpointerup=e=>{
 }
 stage.onlostpointercapture=e=>{pointers.delete(e.pointerId);if(!pointers.size)stage.classList.remove('drag')}
 onkeydown=e=>{
+ if($('#exhibition')?.open)return
  if(viewer.open){
  if(e.metaKey||e.ctrlKey||e.altKey)return
  if(!single&&e.key==='ArrowRight')observe(selected+1)
