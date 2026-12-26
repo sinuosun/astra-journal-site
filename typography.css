@@ -1,0 +1,189 @@
+/* The same sheet of paper is used for the index, search and reading. */
+body {
+  --song: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color-scheme: light;
+}
+body :focus-visible { outline-color: var(--rust) }
+#cosmos :focus-visible, #viewer :focus-visible { outline-color: #ffe6ab }
+#viewer { color-scheme: dark }
+main .grid .card { min-width: 0 }
+main .grid .card h3 {
+  font-family: var(--song);
+  line-height: 1.48;
+  text-wrap: pretty;
+  letter-spacing: .035em;
+  line-break: strict;
+}
+main .grid .card p { line-height: 1.7; letter-spacing: .025em }
+main .grid .card time {
+  font: 400 .8125rem/1.85 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .045em;
+}
+main .grid .card time .read-status { font-size: .75rem; letter-spacing: .015em }
+main .grid .bookmark { width: 40px; height: 40px }
+main .grid .bookmark:hover { color: var(--rust); background: transparent }
+main .filters button { min-height: 36px }
+main .filters button.active { color: var(--rust) }
+main .filters i { background: transparent; border-radius: 0; border: 0; border-bottom: 1px solid var(--rust) }
+
+/* Keep the full-bleed image viewer independent of the reader. */
+dialog:not(#viewer) {
+  --page: var(--stock);
+  --text: var(--print);
+  --secondary: #505e5d;
+  --rule: var(--line);
+  --key: var(--rust);
+  --tint: #7733110a;
+  --margin: clamp(1.25rem, 5vw, 3rem);
+  width: min(92%, 42rem);
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+  color: var(--text);
+  background: var(--page);
+  box-shadow: 0 24px 75px #00142130;
+  scroll-padding-block: 4.5rem 1.25rem;
+  scrollbar-color: var(--rule) transparent;
+  scrollbar-width: thin;
+}
+dialog:not(#viewer)::backdrop { background: #14262670; backdrop-filter: blur(6px) }
+dialog.reading:not(#viewer) { width: min(92%, 45rem) }
+dialog.reading:not(.paper) {
+  color-scheme: dark;
+  --page: #142327;
+  --text: #edeadf;
+  --secondary: #bac7c4;
+  --rule: #c8d9d42e;
+  --key: #f0ca8b;
+  --tint: #efdbb50a;
+}
+dialog:not(#viewer) :focus-visible { outline: 2px solid var(--key); outline-offset: 2px }
+dialog:not(#viewer) section { padding: 1.5rem var(--margin) 2rem }
+dialog:not(#viewer) .bar {
+  background: var(--page);
+  color: var(--text);
+  border-color: var(--rule);
+  padding: 0 calc(var(--margin) - 8px) 0 var(--margin);
+}
+dialog:not(#viewer) #panel-name { font-size: .9375rem; letter-spacing: .08em; white-space: nowrap }
+dialog:not(#viewer) .bar button { min-width: 36px; min-height: 40px; font-weight: 400 }
+dialog:not(#viewer) #utilities { gap: 4px }
+dialog:not(#viewer) .bar > button { font: 300 1.55rem/1 var(--sans) }
+dialog:not(#viewer) #progress { background: var(--key) }
+dialog:not(#viewer) h2 {
+  font: 500 clamp(1.5rem, 4.2vw, 2.125rem)/1.45 var(--song);
+  letter-spacing: .045em;
+  text-wrap: balance;
+}
+dialog:not(#viewer) p {
+  margin: 1em 0;
+  font: 400 var(--size, 1.0625rem)/2 var(--song);
+  letter-spacing: .035em;
+  color: var(--text);
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+dialog:not(#viewer) :is(.meta,.byline,small,time,#found,.copy-article) { color: var(--secondary) }
+dialog:not(#viewer) :is(.row img,.expand,.expand img,.map) { border-radius: 2px }
+dialog:not(#viewer) :is(.save,.read-start,.copy-article,.row,.bar button):hover { color: var(--key) }
+dialog:not(#viewer) .save {
+  padding: .5rem .875rem;
+  border-radius: 2px;
+  border-color: var(--rule);
+}
+dialog:not(#viewer) .save.on { color: var(--key); background: var(--tint) }
+
+/* Archive year, contents and search. */
+dialog:not(#viewer) section:has(> h2 + .row) > h2 {
+  font: italic 500 2.75rem/1.15 Orbit, Georgia, serif;
+  letter-spacing: .01em;
+  color: var(--key);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+dialog:not(#viewer) .row {
+  font: 500 1.125rem/1.55 var(--song);
+  color: var(--text);
+  border-color: var(--rule);
+  letter-spacing: .02em;
+  min-width: 0;
+}
+dialog:not(#viewer) .row:hover { background: var(--tint); color: var(--key) }
+dialog:not(#viewer) .row :is(time,small) { font: 400 .8125rem/1.6 var(--sans); letter-spacing: .02em }
+dialog:not(#viewer) .row time { font-variant-numeric: tabular-nums }
+dialog:not(#viewer) .row span { min-width: 0; overflow-wrap: anywhere }
+dialog:not(#viewer) input {
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--tint);
+  color: var(--text);
+  font: 400 1rem/1.5 var(--sans);
+}
+dialog:not(#viewer) input::placeholder { color: var(--secondary) }
+dialog #results mark { color: var(--rust); background: #f2dfbd }
+dialog #results .row { align-items: flex-start; scroll-margin-top: 0 }
+
+/* Reader masthead, picture credit, copy and adjoining entries. */
+dialog.reading:not(#viewer) section { padding-block: 1.125rem 1.5rem; --gutter: 1.125rem }
+dialog.reading .meta {
+  font: 400 .75rem/1.65 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .09em;
+}
+dialog.reading section h2 { margin: .55rem 0 1.5rem }
+dialog.reading .byline { line-height: 1.65; margin: .5rem 0 1.6rem; text-wrap: pretty }
+dialog.reading:not(#viewer) section > p { margin: 1.05em var(--gutter); text-align: justify }
+dialog.reading .end { margin: 2rem 0 2.25rem }
+dialog.reading:not(#viewer) .read-neighbors .row { font-size: 1rem; line-height: 1.5 }
+dialog.reading:not(#viewer) .read-neighbors .row small { font-size: .75rem }
+
+@media (max-width: 900px) {
+  main .grid .card time { font-size: .75rem; letter-spacing: 0 }
+}
+@media (max-width: 760px) {
+  main .grid .card { grid-template-columns: minmax(0, 1fr) 27%; grid-template-rows: 30px auto auto }
+  main .grid .card h3 { padding-right: .75rem; line-height: 1.45 }
+  main .grid .card p { font-size: .875rem; padding-right: .75rem }
+  main .grid .card time { padding-right: 42px }
+  main .grid .bookmark { top: 12px; right: 28% }
+}
+@media (max-width: 600px) {
+  dialog:not(#viewer),dialog.reading:not(#viewer) {
+    --margin: clamp(1.125rem, 5.35vw, 2rem);
+    width: calc(100% - 16px);
+    max-width: 100%;
+    max-height: 94dvh;
+  }
+  dialog:not(#viewer) .bar { gap: 4px; height: 54px; padding: 0 8px 0 var(--margin) }
+  dialog:not(#viewer) .bar button { min-width: 32px }
+  dialog:not(#viewer) #panel-name { letter-spacing: .025em }
+  dialog:not(#viewer) .row { font-size: 1.0625rem; gap: .75rem }
+  dialog.reading:not(#viewer) section { --gutter: 0px; padding-block: .9rem 1.25rem }
+  dialog.reading section h2 { margin: .45rem 0 1.1rem }
+  dialog.reading .meta { letter-spacing: .045em }
+  dialog.reading .byline { margin-bottom: 1rem; font-size: .75rem }
+  dialog.reading:not(#viewer) section > p { letter-spacing: .02em; line-height: 1.9 }
+  dialog.reading .end { margin-block: 1.6rem }
+}
+@media (max-width: 400px) {
+  main .grid .card { grid-template-rows: auto auto auto }
+  main .grid .card time { font-size: .75rem; margin-bottom: 6px }
+  main .grid .card time .read-status { margin-left: 6px; white-space: nowrap }
+  main .grid .bookmark { top: 7px }
+  dialog:not(#viewer) .row { font-size: 1rem }
+  dialog:not(#viewer) #utilities { gap: 0 }
+  dialog.reading .copy-article { font-size: .8125rem }
+  dialog.reading .meta { letter-spacing: .01em }
+  dialog.reading .end { gap: 12px }
+}
+.archive-head{display:flex;align-items:center;gap:20px;font-size:14px;margin:0 0 20px}
+.archive-head span{margin-right:auto}
+.archive-head a,.archive-head button{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+.reading section blockquote{margin:1.7em 0;padding-left:1.3em;border-left:2px solid #b98358;font:var(--size)/1.9 "Songti SC",serif}
+.reading section li{font-size:var(--size);line-height:1.85;margin:.35em 0}
+.reading section h3{font-size:1.4em;margin:1.75em 0 .7em}
+main>.flex{flex-wrap:wrap;gap:12px}
+.filters{max-width:100%;overflow:auto;white-space:nowrap}
+.filters button{flex:none}
+.reading h2,.reading p,.card h3,.row span{overflow-wrap:anywhere}

@@ -1,0 +1,83 @@
+.astro-atlas {
+  --aa-accent: var(--rust,#975338);
+  --aa-ink: var(--print,#20312f);
+  --aa-paper: var(--stock,#f6f3eb);
+  --aa-rule: var(--line,#23393633);
+  --aa-gold: #f1d39d;
+  container: plate / inline-size;
+  color: var(--aa-ink);
+  width: 100%;
+  padding-block: 4px 36px;
+}
+.astro-atlas .aa-heading,.astro-atlas .aa-controls,.astro-atlas .aa-loupe,.astro-atlas .aa-place,.astro-atlas .aa-source {
+  display:flex; align-items:center; gap: 9px;
+}
+.astro-atlas .aa-heading {justify-content:space-between;gap:4px}
+.astro-atlas .aa-heading h2 {
+  font:500 clamp(26px,3.5cqi,42px)/1.25 var(--song,"Songti SC",serif); letter-spacing:.05em; margin:0;
+}
+.astro-atlas .aa-heading em {
+  font:italic 500 clamp(20px,2.6cqi,30px)/1 Orbit,Georgia,serif;
+  color:var(--aa-accent); letter-spacing:0; margin-left:.4em;
+}
+.astro-atlas .aa-controls button {
+  display:grid; place-items:center; width:42px;height:42px;border:1px solid var(--aa-rule);border-radius:50%;color:inherit;
+}
+.astro-atlas .aa-controls button:hover {color:var(--aa-accent);border-color:currentColor}
+.astro-atlas svg {width:19px;height:19px;stroke-width:1.5;flex:none}
+.astro-atlas .aa-years {display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:clamp(20px,4cqi,42px) 0 clamp(22px,3cqi,34px)}
+.astro-atlas .aa-years button {display:grid;gap:6px;justify-items:center;min-width:0;color:inherit;padding:4px 0}
+.astro-atlas .aa-years button:is(:hover,[aria-selected=true]) {color:var(--aa-accent)}
+.astro-atlas .aa-years time {color:inherit;font:italic 500 clamp(23px,3.3cqi,38px)/1 Orbit,Georgia,serif;letter-spacing:.015em}
+.astro-atlas .aa-mission {font:400 14px/1.55 var(--sans,system-ui);letter-spacing:.07em}
+.astro-atlas .aa-track {position:relative;display:grid;place-items:center;width:100%;height:20px}
+.astro-atlas .aa-track::before {content:"";position:absolute;width:100%;height:1px;background:var(--aa-rule)}
+.astro-atlas .aa-track i {width:7px;height:7px;border-radius:100%;border:1px solid currentColor;background:var(--aa-paper);position:relative;transition:transform .25s}
+.astro-atlas .aa-years button:hover .aa-track i {transform:scale(1.35)}
+.astro-atlas [aria-selected=true] .aa-track i {background:currentColor;box-shadow:0 0 0 4px var(--aa-paper),0 0 0 5px currentColor}
+.astro-atlas .aa-plate {
+  display:grid; grid-template-columns:minmax(0,1.48fr) minmax(290px,1fr);
+  background:#101d2c; color:#fff8ea; border-radius:5px; overflow:hidden;
+}
+.astro-atlas .aa-photo {
+  position:relative;display:grid;place-items:center;min-height:max(380px,min(53cqi,66vh,650px));
+  background:#02050a;color:white;cursor:zoom-in;overflow:hidden;
+}
+.astro-atlas .aa-photo:active {scale:1}
+.astro-atlas .aa-photo:focus-visible {outline-offset:-6px;outline-color:var(--aa-gold)}
+.astro-atlas .aa-photo img.aa-negative {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0;max-height:none;border-radius:0;animation:aa-print .45s ease-out}
+@keyframes aa-print {from{opacity:.15;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
+.astro-atlas .aa-loupe {
+  position:absolute;right:14px;bottom:14px;border:1px solid #ffffff50;background:#060d18b8;backdrop-filter:blur(10px);
+  font:14px/1.3 var(--sans,system-ui);padding:9px 14px;border-radius:24px;transition:.23s;
+}
+.astro-atlas .aa-photo:hover .aa-loupe {color:#111a24;background:var(--aa-gold)}
+.astro-atlas .aa-notes {
+  position:relative;min-width:0;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(24px,3.8cqi,48px);gap:clamp(22px,4cqi,48px);
+  background:radial-gradient(ellipse at 90% 0%,#253951,transparent 70%);
+}
+.astro-atlas .aa-dateline {font:400 12px/1.8 ui-monospace,monospace;letter-spacing:.07em;color:var(--aa-gold);font-variant-numeric:tabular-nums;white-space:pre-wrap}
+.astro-atlas .aa-copy h3 {font:500 clamp(30px,4cqi,48px)/1.4 var(--song,"Songti SC",serif);letter-spacing:.08em;color:#fffaf0;margin:0}
+.astro-atlas .aa-place {font:14px/1.6 var(--sans,system-ui);color:#bfcee3;margin-top:8px}
+.astro-atlas .aa-place svg,.astro-atlas .aa-source svg {width:16px;height:16px}
+.astro-atlas .aa-copy p {font:400 clamp(16px,1.78cqi,20px)/1.95 var(--song,"Songti SC",serif);color:#e7eaf0;margin:1.1em 0 0;text-wrap:pretty;letter-spacing:.04em;line-break:strict}
+.astro-atlas .aa-source {text-decoration:none;font:13px/1.6 var(--sans,system-ui);color:#b9cde0;border-top:1px solid #ccdbed38;padding-top:17px;align-items:baseline}
+.astro-atlas .aa-source svg {align-self:flex-start;margin-top:2px}
+.astro-atlas .aa-source:hover {text-decoration:underline;text-underline-offset:4px;color:var(--aa-gold)}
+.astro-atlas .aa-source:focus-visible {outline-color:var(--aa-gold)}
+@container plate (max-width:710px) {
+  .astro-atlas .aa-plate {grid-template-columns:1fr}
+  .astro-atlas .aa-photo {min-height:0;height:clamp(250px,87cqi,56svh)}
+  .astro-atlas .aa-notes {padding:23px;gap:18px}
+  .astro-atlas .aa-copy p {margin-top:12px}
+}
+@container plate (max-width:490px) {
+  .astro-atlas .aa-heading em {display:none}
+  .astro-atlas .aa-mission {font-size:13px;letter-spacing:0}
+  .astro-atlas .aa-controls {gap:6px}
+  .astro-atlas .aa-years button {gap:3px}
+  .astro-atlas .aa-notes {padding:20px}
+  .astro-atlas .aa-loupe {bottom:10px;right:10px;padding:7px 12px}
+}
+@media(prefers-reduced-motion:reduce){.astro-atlas .aa-photo img.aa-negative{animation:none}}

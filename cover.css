@@ -1,0 +1,127 @@
+/* Night issue. The paintings, including their active points, share one plane. */
+#canvasBox.night-issue{
+  container:issue / inline-size;
+  --paper:#fff6e4;
+  --ink:#152632;
+  --ochre:#f3d79c;
+  height:clamp(434px,min(43vw,63svh),680px);
+  background:#081822;
+  color:var(--paper);
+  border-radius:0;
+  touch-action:pan-y pinch-zoom;
+}
+#canvasBox.night-issue::after{
+  background:linear-gradient(90deg,rgba(6,22,34,.86),rgba(9,26,40,.59) 29%,transparent 64%),
+             linear-gradient(0deg,rgba(5,16,24,.94),rgba(6,20,32,.44) 19%,transparent 45%);
+}
+#canvasBox :is(#surprise,#rain,.credit){display:none}
+#canvasBox #cosmos,#canvasBox .issue-art{
+  position:absolute;
+  opacity:0;
+  user-select:none;
+  transition:none;
+  pointer-events:none;
+}
+#canvasBox #cosmos{inset:-2% 0 auto auto;width:max(100%,590px);height:auto}
+#canvasBox #cosmos img{-webkit-user-drag:none}
+#canvasBox #cosmos.plate-current,#canvasBox .issue-art.plate-current{opacity:1}
+#canvasBox #cosmos.plate-current{pointer-events:auto}
+#canvasBox .issue-art{inset:0;width:100%;height:100%;object-fit:cover}
+#canvasBox .art-earth{left:auto;width:76%;object-position:50% 74%}
+#canvasBox[data-plate=earth]{background:#000}
+#canvasBox #stars .star:after{width:18px;height:23px;animation:none;opacity:.75;transition:scale .35s,opacity .35s}
+#canvasBox #stars .star:before{animation:none}
+#canvasBox #stars .star:is(.selected,.lit,:hover,:focus-visible)::after,
+#canvasBox #stars.guided .star::after{scale:1.35;opacity:1}
+#canvasBox #paintingLabel{
+  position:absolute;left:6cqw;top:44%;transform:translateY(-50%);
+  text-shadow:0 2px 18px #05101766;
+}
+#paintingLabel .overline{display:flex;align-items:center;gap:16px;color:var(--ochre);font:italic 500 clamp(23px,2.45cqw,36px)/1 Orbit,Georgia,serif}
+#paintingLabel .overline::before{display:none}
+#paintingLabel .overline small{font:500 11px/1 var(--sans);letter-spacing:.31em}
+#paintingLabel .overline i{width:40px;height:1px;background:currentColor;opacity:.76}
+.issue-name{display:flex;align-items:center;gap:.45em;margin:clamp(17px,2.1cqw,32px) 0 18px}
+#paintingLabel .issue-name h1{color:var(--paper);font:500 clamp(48px,7.3cqw,100px)/1.1 var(--song);letter-spacing:.09em;margin:0}
+#paintingLabel .issue-seal{flex:none;align-self:flex-end;margin-bottom:1%;height:clamp(30px,3.9cqw,51px);width:auto;stroke:none;rotate:3deg}
+#paintingLabel>p{font:400 clamp(15px,1.55cqw,20px)/1.8 var(--song);letter-spacing:.12em;color:#fff6e7}
+#paintingLabel .paintActions{display:flex;align-items:center;gap:28px;margin-top:clamp(25px,3cqw,45px)}
+#paintingLabel .paintActions button{
+  height:46px;gap:14px;font:500 14px var(--sans);letter-spacing:.085em;
+  background:none;color:var(--paper);padding:0;border:none;border-radius:2px;backdrop-filter:none
+}
+#paintingLabel .paintActions .issue-open{padding:0 21px;background:#f5e6c6;color:var(--ink)}
+#paintingLabel .issue-open svg{width:30px;height:14px;transition:transform .3s}
+#paintingLabel .issue-open:hover svg{transform:translateX(5px)}
+#paintingLabel .paintActions .issue-open:hover{background:#fff5de}
+#paintingLabel #guide{gap:9px;color:#fff9e9}
+#paintingLabel #guide:is(:hover,[aria-pressed=true]){color:var(--ochre)}
+#paintingLabel #guide svg{transition:rotate .4s}
+#paintingLabel #guide:hover svg{rotate:20deg}
+#canvasBox .museum{inset:23px 3cqw auto auto}
+#canvasBox #enlarge{width:42px;height:42px;background:#0617224d;border:1px solid #fff6de66;backdrop-filter:none}
+#canvasBox #enlarge:hover{background:var(--paper);color:var(--ink)}
+#canvasBox .plate-strip{
+  position:absolute;inset:auto 4.3cqw 24px 6cqw;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+#canvasBox .plate-source,.plate-nav,.plate-index{display:flex;align-items:center}
+#canvasBox .plate-source{gap:12px;color:var(--paper);min-height:38px;font:13px var(--song);letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+#canvasBox .plate-source strong{font-weight:500}
+#canvasBox .plate-source small{font:12px var(--sans);color:#f5ecd5c4}
+#canvasBox .plate-source span{font:italic 500 23px Orbit,Georgia,serif;color:var(--ochre);padding-right:14px;border-right:1px solid #fff5dd46;line-height:.75}
+#canvasBox .plate-source svg{width:13px;height:13px;transition:transform .28s}
+#canvasBox .plate-source:hover{color:var(--ochre)}
+#canvasBox .plate-source:hover svg{transform:translate(2px,-2px)}
+.plate-nav{gap:10px}
+.plate-index{--gap:9px;--thumb:clamp(56px,6.5cqw,94px);position:relative;gap:var(--gap)}
+.plate-option{position:relative;width:var(--thumb);height:clamp(40px,4.1cqw,57px);opacity:.64;transition:opacity .34s,transform .33s}
+.plate-option img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px}
+.plate-option:nth-child(2) img{object-position:center 72%}
+.plate-option::after{content:'';position:absolute;inset:0;border:1px solid #fff6de59;border-radius:2px}
+.plate-option[aria-pressed=true],.plate-option:hover{opacity:1}
+.plate-option:hover{transform:translateY(-3px)}
+.plate-index i{
+  position:absolute;left:0;bottom:-6px;height:2px;width:var(--thumb);background:var(--ochre);
+  transform:translateX(calc(var(--selected) * (100% + var(--gap))));
+  transition:transform .58s cubic-bezier(.2,.8,.2,1);
+}
+.plate-prev,.plate-next{display:grid;place-items:center;width:35px;height:45px;color:inherit}
+.plate-prev svg{rotate:180deg}
+.plate-nav button:hover{color:var(--ochre)}
+.plate-count{font:12px var(--sans);letter-spacing:.1em;color:#eee8d9b5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plate-count em{font:500 italic 25px Orbit,Georgia,serif;color:var(--paper);vertical-align:baseline}
+@container issue (max-width:780px){
+  #canvasBox .plate-source small,.plate-count{display:none}
+  #canvasBox .plate-strip{inset-inline:5cqw 3cqw}
+  #canvasBox #paintingLabel{left:5cqw}
+  #paintingLabel .paintActions{gap:20px}
+  #paintingLabel>p{letter-spacing:.035em}
+}
+@media(max-width:860px){#canvasBox.night-issue{height:clamp(412px,64vw,500px)}}
+@media(max-width:610px){
+  #canvasBox.night-issue{height:clamp(502px,78svh,568px)}
+  #canvasBox.night-issue::after{background:linear-gradient(0deg,#081924 14%,#081924ef 35%,#091b2eba 55%,transparent 77%)}
+  #canvasBox #cosmos{width:clamp(465px,136cqw,680px);inset:0 0 auto auto}
+  #canvasBox .art-earth{width:100%;height:66%;object-position:50% 86%}
+  #canvasBox .art-carina{height:68%;object-position:54% top}
+  #canvasBox .museum{inset:12px auto auto 14px}
+  #canvasBox #paintingLabel{inset:auto auto 126px 6cqw;transform:none}
+  #paintingLabel .overline{font-size:21px;gap:11px}
+  #paintingLabel .overline small{font-size:10px}
+  #paintingLabel .issue-name{margin:13px 0 9px}
+  #paintingLabel .issue-name h1{font-size:clamp(40px,11.8cqw,55px)}
+  #paintingLabel>p{font-size:clamp(13px,3.62cqw,16px);letter-spacing:.045em}
+  #paintingLabel .paintActions{margin-top:19px}
+  #paintingLabel .paintActions button{font-size:13px;height:42px;gap:10px}
+  #paintingLabel .paintActions .issue-open{padding:0 15px}
+  #canvasBox .plate-strip{inset:auto 6cqw 17px;align-items:start;flex-direction:column;gap:4px}
+  #canvasBox .plate-source{font-size:12px;gap:9px}
+  #canvasBox .plate-source span{font-size:20px;padding-right:10px}
+  #canvasBox .plate-source small{display:inline;font-size:11px}
+  .plate-nav{width:100%;gap:5px;justify-content:space-between}
+  .plate-index{--thumb:clamp(46px,15cqw,73px);--gap:7px}
+  .plate-prev,.plate-next{width:32px}
+  .plate-count{display:block;font-size:10px}
+  .plate-count em{font-size:20px}
+}

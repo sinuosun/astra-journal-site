@@ -1,0 +1,74 @@
+/* Shared magazine grid, outside the full-width cover. */
+body{--page-pad:clamp(28px,3.45vw,65px);--rail:clamp(210px,16vw,248px);--stock:#f9f8f3}
+body.night{--stock:#101c21}
+#inner{max-width:1750px;padding:0}
+#home>#journal,#portal,#resume,#colophon,#subpage{width:auto;margin-inline:var(--page-pad)}
+#subpage{padding-top:clamp(20px,3vw,52px)}
+#rail{background:linear-gradient(175deg,#101e29,#142832 72%,#0c202a);box-shadow:inset -1px 0 #ffffff12}
+#rail .destination{border-radius:5px}
+#rail .destination[aria-current]{background:#f8eac214;box-shadow:none}
+#rail .destination[aria-current]:before{content:'';position:absolute;left:0;background:var(--gold)}
+#rail .navGroup+.navGroup{border-color:#ffffff18}
+#rail .find,#rail #sound{border-radius:6px}
+#rail .mast .wordmark{font-size:43px}
+#rail .navGroup label{letter-spacing:.22em}
+#rail .destination small{font:12px Georgia;font-variant-numeric:tabular-nums}
+#home #journal{margin-block:clamp(30px,3vw,54px) 56px}
+#journal .shelf{border-bottom:1px solid var(--line);padding:0 0 16px;gap:24px}
+#journal .shelf h2{font:600 clamp(26px,2.05vw,36px)/1.35 var(--song);letter-spacing:.1em}
+#journalTotal{margin-left:10px;color:var(--rust);font:italic 500 20px Orbit,Georgia;vertical-align:top;letter-spacing:.03em}
+#journal .filters i{background:transparent;height:2px;top:auto;bottom:1px}
+#journal .filters i:after{content:'';position:absolute;inset:0 15px;background:var(--rust)}
+#journal .filters button{letter-spacing:.08em}
+#journal .filters button.active{color:var(--rust);font-weight:600}
+#journal .grid{gap:35px clamp(19px,2vw,35px);margin-top:24px}
+#journal:not(.linear) .grid .photo{aspect-ratio:1.82;border-radius:5px;background:#0c1926}
+#journal .grid .photo img{border-radius:inherit}
+#journal .grid .card h3{font-weight:600;line-height:1.55}
+#journal .grid .card p{text-wrap:pretty;line-height:1.8}
+#journal .postmeta span{letter-spacing:.16em;font-weight:500}
+#journal .postmeta time{font-family:Georgia,var(--song);font-variant-numeric:tabular-nums;font-size:13px}
+#journal .grid .bookmark{backdrop-filter:none}
+#journal.linear .grid{row-gap:0}
+#journal.linear .card .photo{border-radius:4px;max-width:150px}
+#portal button{border-radius:5px}
+#resume button{border-radius:4px}
+#colophon{letter-spacing:.04em}
+dialog.reading .byline a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+dialog.reading .byline a:hover{color:var(--key)}
+.reading .related{margin-top:36px;border-top:1px solid var(--rule)}
+.reading .related h3{font:600 21px var(--song);margin:26px 0 5px}
+.reading .next-reading{display:flex;gap:18px;align-items:center;text-align:left;padding:20px 0;width:100%;border-bottom:1px solid var(--rule);color:var(--text)}
+.reading .next-reading img{width:22%;height:88px;object-fit:cover;border-radius:3px;margin:0}
+.reading .next-reading span{display:grid;gap:5px}
+.reading .next-reading small{font:12px var(--sans)}
+.reading .next-reading strong{font:600 18px/1.5 var(--song)}
+.reading .next-reading em{font:13px/1.6 var(--sans);color:var(--secondary)}
+.reading .next-reading svg{margin-left:auto;flex:none;transition:translate .28s}
+.reading .next-reading:hover svg{translate:4px}
+.reading .next-reading:hover,.reading .outline button:hover{color:var(--key)}
+.reading .outline{margin:20px 0 26px;border-block:1px solid var(--rule);font:14px/1.8 var(--sans)}
+.reading .outline summary{list-style:none;display:flex;align-items:center;gap:9px;padding:11px 0;cursor:pointer}
+.reading .outline summary:after{content:'＋';margin-left:auto}
+.reading .outline[open] summary:after{content:'−'}
+.reading .outline summary svg{width:17px}
+.reading .outline button{display:block;padding:8px 0;width:100%;text-align:left}
+.reading .outline button:last-child{margin-bottom:12px}
+@media(max-width:860px){
+ body{--page-pad:22px;--rail:256px}
+ .phonebar{background:#101e29;color:#f6eddf}
+ .phonebar button{color:inherit}
+ .phonebar .wordmark{font-size:33px}
+}
+@media(max-width:680px){
+ body{--page-pad:18px}
+ #journal .shelf{gap:8px;padding-bottom:8px}
+ #journal .filters{border-radius:0}
+ #journal .filters button{padding-inline:12px}
+ #journal .shelf h2{font-size:23px}
+ #journalTotal{font-size:17px}
+ #journal .grid{margin-top:18px}
+ .reading .next-reading{gap:11px}
+ .reading .next-reading svg{display:none}
+ .reading .next-reading img{height:75px}
+}

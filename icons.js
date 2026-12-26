@@ -1,0 +1,35 @@
+// One stroke scale for the navigation, controls and metadata.
+const paths={
+ 宇宙:'M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM4 13C-7 26 31 3 20 9',
+ 设计:'M3 21l5-1 13-13-4-4L4 16zM14 6l4 4M4 16l4 4M14 20h7',
+ 生活:'M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a3 3 0 1 1 0 6h-2M7 3v2m4-2v2m4-2v2',
+ home:'M3 10 12 3l9 7v10H15v-7H9v7H3Z',
+ archive:'M3 4h18v5H3ZM5 9v11h14V9m-9 4h4',
+ saved:'M12 2l3.12 6.45 7.1 1-5.1 5 1.2 7L12 18.1l-6.3 3.35 1.2-7-5.1-5 7.1-1Z',
+ history:'M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5m4-1v5l3 2',
+ atlas:'m3 10 14-7 3 6-14 7ZM5 12l-3 1.5M11 14l-4 7m5-7 5 7M15 4l3 6',
+ about:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0',
+ fold:'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM9 4v16m6-11-2 3 2 3',
+ search:'M18.3 10.7a7.6 7.6 0 1 1-15.2 0 7.6 7.6 0 1 1 15.2 0ZM16 16l5 5',
+ menu:'M3 6h18M3 12h18M3 18h13',
+ rss:'M4 5a15 15 0 0 1 15 15M4 11a9 9 0 0 1 9 9M6 19a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2',
+ keys:'M3 5h18v14H3ZM6 9h.3m3.5 0h.3m3.5 0h.3m3.5 0h.3M6 12h.3m3.5 0h.3m3.5 0h.3m3.5 0h.3M9 15h6',
+ moon:'M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z',
+ sun:'M16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+ grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
+ list:'M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2',
+ shuffle:'M3 5h3c6 0 6 14 12 14h3m-3-3 3 3-3 3M3 19h3q2 0 4-4m4-7q2-3 4-3h3m-3-3 3 3-3 3',
+ stars:'M9 5C8 11 7 12 2 13c5 1 6 2 7 8 1-6 2-7 7-8-5-1-6-2-7-8ZM18 2v7m-3.5-3.5h7M19 16v5m-2.5-2.5h5',
+ meteor:'m5 10 6-6m2 3 5-5m-2 10 6-6M8 11q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5Z',
+ expand:'M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6',
+ bookmark:'M6 3h12v18l-6-4-6 4Z',
+ play:'M7 4v16l13-8Z',pause:'M8 5v14m8-14v14',
+ pen:'m3 21 5-1 13-13-4-4L4 16Zm11-15 4 4M4 16l4 4',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14',
+ check:'m4 12 5 5L20 6',
+ tag:'M3 3h9l9 9-9 9-9-9ZM8 8h.01',
+ close:'M5 5l14 14M19 5 5 19'
+}
+function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[name]+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(node=>node.innerHTML=icon(node.dataset.icon))

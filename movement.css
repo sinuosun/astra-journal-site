@@ -1,0 +1,33 @@
+/* Each surface owns a single entrance. Keep the reader and return address live. */
+dialog.reading[open], #journal .grid article,
+#journal .bookmark.on svg, .reading .save.on svg,
+#dock button[aria-current] svg { animation:none }
+#journal .grid article { transition:none }
+#rail .destination { position:relative }
+#rail .destination[aria-current] { background:none;box-shadow:none }
+#rail .destination[aria-current]::before {
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:#ffffff16;box-shadow:inset 2px 0 var(--gold);
+}
+#rail .destination[aria-current]:hover { background:#ffffff09 }
+#dock button[aria-current] { position:relative }
+#dock button[aria-current]::before {
+  content:"";position:absolute;inset:-6px 31% auto;height:2px;
+  background:currentColor;border-radius:2px;
+}
+img.reader-transfer[popover] {
+  position:fixed;inset:0 auto auto 0;max-width:none;max-height:none;
+  box-sizing:border-box;object-fit:cover;pointer-events:none;
+  border:none;margin:0;padding:0;background:transparent;transform-origin:0 0;
+}
+img.reader-transfer::backdrop { background:transparent;pointer-events:none }
+@media (prefers-reduced-motion:no-preference) {
+  dialog.reading[open]::backdrop { animation:darkroom-in .32s ease-out }
+  @keyframes darkroom-in { from { opacity:0 } }
+  #rail .destination:active, #dock button:active svg, .bookmark:active,
+  .reading .save:active, .lib-star:active { scale:.96;transition-duration:80ms }
+  #journal .bookmark,.reading .save,.lib-star { transition:scale .26s,color .18s,background .18s }
+  .lib-line .lib-progress i b { transform-origin:left;animation:read-length .45s cubic-bezier(.2,.75,.2,1) }
+  @keyframes read-length { from { transform:scaleX(0) } }
+}
+#rail .destination[aria-current]::before{height:auto}
