@@ -51,10 +51,10 @@
     const duration = reverse ? 320 : 465
     const motion = play(copy, [crop(start,reverse?2:10),crop(end,reverse?10:2)], duration)
     if (!motion) { copy.remove(); return }
-    const veil = !reverse && play(target,[{opacity:0},{opacity:0,offset:.8},{opacity:1}], duration)
+    const veil = reverse ? null : play(target,[{opacity:0},{opacity:0,offset:.8},{opacity:1}], duration)
     const remove = () => {
-      veil?.cancel()
       copy.remove()
+      if (veil) veil.cancel()
       if (transfer === motion) transfer = null
     }
     transfer = motion
