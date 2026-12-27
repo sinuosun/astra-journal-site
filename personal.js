@@ -381,6 +381,7 @@
     ta.oninput = () => { qc.text = ta.value; sched() }
 
     const uploadFiles = async files => {
+      const errors = []
       if(st) st.textContent = '上传中…'
       for(const f of files){
         try {
@@ -390,11 +391,11 @@
           const out = await r.json()
           if(!r.ok) throw Error(out.error)
           if(!qc.files.includes(out.name)) qc.files.push(out.name)
-        } catch(e){ qc.status = '⚠ ' + e.message }
+        } catch(e){ errors.push(f.name + ' · ' + e.message) }
       }
-      qc.status = '已附加上传'
+      qc.status = errors.length ? '未能添加 ' + errors.join('、') : '已附加上传'
       window.renderHomePersonalStream()
-      saveDraft(true)
+      if(!errors.length) saveDraft(true)
     }
     root.querySelector('#ps-qc-img').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; if(fs.length) uploadFiles(fs) }
     root.querySelector('#ps-qc-vid').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; if(fs.length) uploadFiles(fs) }
