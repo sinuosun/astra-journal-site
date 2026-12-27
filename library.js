@@ -43,9 +43,10 @@
     const [title,category,,cover]=posts[i]
     const value=pct(i)
     const stampText=stamp?atTime(new Date(stamp)):journalEntries[i].date.replaceAll('-','.')
+    const cov = cover ? (cover.includes('/') ? cover : cover + '.jpg') : ''
     return `<div class="lib-line">
       <button class="lib-open" data-open="${i}">
-        <img alt="" loading="lazy" src="${cover}.jpg">
+        ${cov ? `<img alt="" loading="lazy" src="${escapeText(cov)}">` : ''}
         <span class="lib-desc">
           <span class="lib-info">${escapeText(category)}　·　${stampText}</span>
           <span class="lib-name">${escapeText(title)}</span>
@@ -58,8 +59,9 @@
 
   function feature(i,again){
     const text=again?'接着读 · '+pct(i)+'%':'翻开一篇手记'
+    const cov = posts[i][3] ? (posts[i][3].includes('/') ? posts[i][3] : posts[i][3] + '.jpg') : ''
     return `<button class="lib-feature" data-open="${i}">
-      <img src="${posts[i][3]}.jpg" alt="">
+      ${cov ? `<img src="${escapeText(cov)}" alt="">` : ''}
       <span>${book} ${text}</span>
       <strong>${escapeText(posts[i][0])}</strong>
     </button>`

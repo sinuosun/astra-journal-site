@@ -1,6 +1,29 @@
-// One stroke scale for the navigation, controls and metadata.
+// Unified 1.55px-stroke SVG icon registry. Zero Emoji icons anywhere in UI.
 const paths={
+ plus:'M12 5v14M5 12h14',
+ moment:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z',
+ article:'M4 5h16M4 10h16M4 15h10M4 20h7',
+ camera:'M4 8h3l2-3h6l2 3h3v11H4ZM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
+ film:'M3 6h13v12H3ZM16 10l5-3v10l-5-3',
+ album:'M4 6h14v14H4ZM8 2h12v14M4 16l4-4 4 4 3-3 3 3',
+ work:'M12 3l9 5-9 5-9-5ZM3 12l9 5 9-5M3 17l9 5 9-5',
+ chronicle:'M12 3v18M12 7h4M8 12h4M12 17h4M12 7a1.5 1.5 0 1 0 0-.01M12 12a1.5 1.5 0 1 0 0-.01M12 17a1.5 1.5 0 1 0 0-.01',
+ pin:'M12 17v5M9 3h6l-1 6 3 3H7l3-3Z',
+ studio:'M4 4h16v16H4ZM8 9h8M8 13h5M8 17h3',
+ edit:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z',
+ shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10',
  gallery:'M3 4h18v16H3Z M3 16l5-5 5 5 3-3 5 5 M17 9a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 1 1 3.4 0',
+ museum:'M3 9 12 3l9 6M4 9v10M8.5 9v10M15.5 9v10M20 9v10M2 19h20M10 19v-5h4v5',
+ constellation:'M5 17a2 2 0 1 0 0 .01M12 6a2 2 0 1 0 0 .01M19 14a2 2 0 1 0 0 .01M6.6 15.8l4.1-8.2m2.6-.1 4.4 5.2M7 16.5l10-2',
+ share:'M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M12 3v12m0-12-4 4m4-4 4 4',
+ focus:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M9 12h6',
+ copy:'M9 9h11v11H9ZM5 15H4V4h11v1',
+ card:'M4 5h16v14H4ZM7 13h6m-6 3h10M7 9a1.2 1.2 0 1 0 0 .01',
+ download:'M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3',
+ external:'M14 4h6v6M20 4l-9 9M18 14v5H5V6h5',
+ compass:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM16 8l-2 6-6 2 2-6Z',
+ arrowRight:'M5 12h14m-5-5 5 5-5 5',
+ arrowLeft:'M19 12H5m5-5-5 5 5 5',
  宇宙:'M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM4 13C-7 26 31 3 20 9',
  设计:'M3 21l5-1 13-13-4-4L4 16zM14 6l4 4M4 16l4 4M14 20h7',
  生活:'M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a3 3 0 1 1 0 6h-2M7 3v2m4-2v2m4-2v2',
@@ -9,7 +32,7 @@ const paths={
  saved:'M12 2l3.12 6.45 7.1 1-5.1 5 1.2 7L12 18.1l-6.3 3.35 1.2-7-5.1-5 7.1-1Z',
  history:'M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5m4-1v5l3 2',
  atlas:'m3 10 14-7 3 6-14 7ZM5 12l-3 1.5M11 14l-4 7m5-7 5 7M15 4l3 6',
- about:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0',
+ about:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 8 0 0 1 16 0',
  fold:'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM9 4v16m6-11-2 3 2 3',
  search:'M18.3 10.7a7.6 7.6 0 1 1-15.2 0 7.6 7.6 0 1 1 15.2 0ZM16 16l5 5',
  menu:'M3 6h18M3 12h18M3 18h13',
@@ -32,5 +55,7 @@ const paths={
  tag:'M3 3h9l9 9-9 9-9-9ZM8 8h.01',
  close:'M5 5l14 14M19 5 5 19'
 }
-function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[name]+'"/></svg>'}
+function icon(name){
+ return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+(paths[name]||paths.stars)+'"/></svg>'
+}
 document.querySelectorAll('[data-icon]').forEach(node=>node.innerHTML=icon(node.dataset.icon))

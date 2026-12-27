@@ -1,0 +1,31 @@
+/* 「光阴」— Astronomical Personal Timeline with Year/Month Quick-Jump */
+.ch-page{padding:14px 0 56px;max-width:880px}
+.ch-head{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ch-head em{font:italic 500 26px/1 Orbit,Georgia,serif;color:var(--rust)}
+.ch-head h2{font:600 clamp(30px,3vw,42px)/1.25 var(--song);margin:6px 0 8px;letter-spacing:.08em}
+.ch-head p{margin:0;color:var(--soft);font:15px/1.8 var(--song)}
+.ch-jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px;align-items:center}
+.ch-jump button{padding:5px 12px;border:1px solid var(--line);border-radius:16px;font:12.5px var(--sans);color:var(--soft);font-variant-numeric:tabular-nums;transition:border-color .16s,color .16s,background .16s}
+.ch-jump button:hover{border-color:var(--rust);color:var(--rust)}
+.ch-jump button.is-toggle{margin-left:auto}
+.ch-year{margin-top:26px}
+.ch-year-title{font:italic 500 44px/1 Orbit,Georgia,serif;color:var(--print);margin:0 0 18px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.ch-month{position:relative;padding-left:34px;margin-bottom:24px}
+.ch-month::before{content:"";position:absolute;left:9px;top:24px;bottom:-12px;width:1px;background:linear-gradient(180deg,var(--rust),var(--line))}
+.ch-month-label{font:italic 500 20px/1 Orbit,Georgia,serif;color:var(--rust);margin:0 0 14px -34px;display:flex;align-items:center;gap:12px}
+.ch-month-label i{width:19px;height:19px;border-radius:50%;border:1px solid var(--rust);background:var(--stock);display:inline-grid;place-items:center}
+.ch-month-label i::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--rust)}
+.ch-day{position:relative;margin-bottom:10px}
+.ch-day-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:11px 14px;border-radius:4px;border:1px solid transparent;color:var(--print);transition:background .16s,border-color .16s,color .16s}
+.ch-day-btn::before{content:"";position:absolute;left:-28.5px;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:var(--stock);border:1.5px solid var(--rust);transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s}
+.ch-day-btn[aria-expanded="true"]::before,.ch-day-btn:hover::before{background:var(--rust);transform:translateY(-50%) scale(1.25)}
+.ch-day-btn:hover,.ch-day-btn[aria-expanded="true"]{background:var(--tile);border-color:var(--line);color:var(--rust)}
+.ch-day-btn time{font:600 14px var(--sans);color:var(--rust);font-variant-numeric:tabular-nums;min-width:46px}
+.ch-day-btn span{font:500 16px var(--song);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-day-btn small{margin-left:auto;font:12px var(--sans);color:var(--soft);white-space:nowrap}
+.ch-day-panel{padding:10px 16px 18px;margin:4px 0 12px;background:var(--tile);border:1px solid var(--line);border-radius:4px;animation:ps-fade .22s cubic-bezier(.22,1,.36,1)}
+.ch-day-panel .ps-item:last-child{border-bottom:0;padding-bottom:0}
+.ch-day-panel .ps-item:first-child{padding-top:4px}
+.ch-empty{padding:42px 26px;border:1px dashed var(--line);border-radius:4px;background:var(--tile)}
+.ch-empty h3{margin:0 0 8px;font:500 22px var(--song)}
+.ch-empty p{margin:0;color:var(--soft);font:14.5px/1.85 var(--song)}

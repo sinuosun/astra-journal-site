@@ -1,0 +1,101 @@
+/* Memory Constellation Atlas & Share Card Dialog & Light-Time Badge */
+.cs-page{padding:12px 0 48px}
+.cs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.cs-head em{font:italic 500 28px/1 Orbit,Georgia,serif;color:var(--rust)}
+.cs-head h2{font:600 clamp(30px,3vw,42px)/1.25 var(--song);margin:4px 0 8px;letter-spacing:.08em}
+.cs-preface{margin:0;color:var(--soft);font:15px/1.8 var(--song);max-width:44em}
+.cs-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cs-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;min-height:40px;border:1px solid var(--line);border-radius:3px;font:13.5px var(--sans);color:var(--print);text-decoration:none;transition:border-color .18s,color .18s,background .18s}
+.cs-btn:hover{border-color:var(--rust);color:var(--rust)}
+.cs-btn.cs-primary{background:#122630;color:#fff6e5;border-color:#122630}
+.cs-btn.cs-primary:hover{background:var(--rust);border-color:var(--rust);color:#fff}
+.cs-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,0.75fr);gap:24px;align-items:start}
+.cs-sky{background:radial-gradient(ellipse at 52% 28%,#183044 0%,#0b1925 65%,#07111a 100%);border:1px solid #233c4d;border-radius:4px;overflow:hidden;position:relative}
+.cs-svg{display:block;width:100%!important;height:auto!important;aspect-ratio:1000/520;stroke:none;fill:none}
+.cs-edges line{stroke:rgba(232,213,174,0.22);stroke-width:1.15;stroke-dasharray:3 4;transition:stroke .25s,stroke-width .25s,opacity .25s}
+.cs-edges line.lit{stroke:#f2d291;stroke-width:2.1;stroke-dasharray:none;opacity:1}
+.cs-node{cursor:pointer;outline:none}
+.cs-node .cs-halo{opacity:0;transition:opacity .25s}
+.cs-node .cs-core{fill:#e4edf5;stroke:none;transition:r .2s,fill .2s}
+.cs-node.is-saved .cs-core{fill:#f5cd7c}
+.cs-node .cs-label{fill:#dce8f2!important;stroke:none!important;font:500 13.5px "Songti SC",serif;text-anchor:middle;letter-spacing:.04em;transition:fill .2s}
+.cs-node:hover .cs-halo,.cs-node:focus-visible .cs-halo,.cs-node.active .cs-halo{opacity:1}
+.cs-node.active .cs-core{fill:#ffdfa0;r:7.5}
+.cs-node.active .cs-label,.cs-node:hover .cs-label{fill:#fff6df!important;font-weight:600}
+.cs-beacon{cursor:pointer;text-decoration:none}
+.cs-beacon polygon{fill:rgba(242,210,145,0.22);stroke:#f2d291;stroke-width:1.25}
+.cs-beacon text{fill:#f3d497!important;stroke:none!important;font:500 12.5px "Songti SC",Georgia,serif;text-anchor:middle;letter-spacing:.05em}
+.cs-beacon:hover polygon{fill:#f2d291}
+.cs-card{background:var(--tile);border:1px solid var(--line);border-radius:4px;overflow:hidden;padding:0}
+.cs-cover{width:100%;aspect-ratio:1.9;object-fit:cover;display:block;background:#0a1824}
+.cs-meta{display:flex;align-items:center;gap:10px;padding:16px 20px 6px;font:12px var(--sans);color:var(--soft);font-variant-numeric:tabular-nums}
+.cs-meta span{color:var(--rust);font-weight:500}
+.cs-meta b{margin-left:auto;font-weight:500;color:#274452;border:1px solid var(--line);padding:1px 7px;border-radius:2px}
+body.night .cs-meta b{color:var(--gold)}
+.cs-card h3{margin:0;padding:0 20px;font:600 22px/1.45 var(--song);color:var(--print)}
+.cs-excerpt{margin:10px 20px 16px;font:14.5px/1.85 var(--song);color:var(--soft)}
+.cs-card-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 18px}
+.cs-links{border-top:1px solid var(--line);padding:14px 20px 18px;display:grid;gap:8px}
+.cs-links small{font:11.5px var(--sans);letter-spacing:.12em;color:var(--rust)}
+.cs-links button{display:grid;gap:2px;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:3px;color:var(--print);transition:border-color .18s}
+.cs-links button:hover{border-color:var(--rust)}
+.cs-links button strong{font:600 14.5px var(--song)}
+.cs-links button span{font:12.5px/1.5 var(--sans);color:var(--soft)}
+
+/* Light-Time Scale badge */
+.light-time-badge{margin:14px 0;padding:12px 15px;border:1px solid var(--line);border-left:3px solid #98522c;background:#f2eee4;font-size:13px;line-height:1.7;color:var(--print)}
+body.night .light-time-badge,#viewer .light-time-badge,.astro-atlas .light-time-badge{background:rgba(9,21,33,.68);color:#eef2f7;border:1px solid rgba(241,211,157,.28);border-left:3px solid #f1d39d}
+.light-time-badge .lt-label{font:11px var(--sans);letter-spacing:.16em;color:var(--rust);margin-right:10px}
+body.night .light-time-badge .lt-label,#viewer .light-time-badge .lt-label,.astro-atlas .light-time-badge .lt-label{color:#f1d39d}
+.light-time-badge strong{font:600 14px var(--song);margin-right:10px;font-variant-numeric:tabular-nums}
+.light-time-badge .lt-dist{color:var(--soft);font-size:12px}
+.astro-atlas .light-time-badge .lt-dist{color:#b9cde0}
+.light-time-badge p{margin:6px 0 0;font:13px/1.75 var(--song)}
+.astro-atlas .light-time-badge p{color:#dce5ef}
+
+/* Share Card Studio Dialog */
+#share-card-dlg{width:min(94vw,520px);max-height:92dvh;background:var(--stock);color:var(--print);border:1px solid var(--line);border-radius:5px;padding:0;overflow:auto;position:fixed;inset:0;margin:auto}
+#share-card-dlg[open]{display:flex;flex-direction:column}
+#share-card-dlg::backdrop{background:rgba(7,17,26,.78)}
+.sc-head{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);font:600 15px var(--song);flex:none}
+.sc-head button{width:36px;height:36px;display:grid;place-items:center;color:var(--soft)}
+.sc-stage{background:#121e26;padding:18px;display:grid;place-items:center;position:relative;flex:none}
+#sc-canvas{position:relative!important;inset:auto!important;z-index:1!important;pointer-events:auto!important;display:block;width:min(100%,280px)!important;height:auto!important;aspect-ratio:1080/1350;margin:0 auto;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.sc-controls{padding:16px 18px 18px;display:grid;gap:12px;flex:none}
+.sc-controls label{display:grid;gap:6px;font:12.5px var(--sans);color:var(--soft)}
+.sc-controls textarea{width:100%;padding:9px 11px;border:1px solid var(--line);background:var(--tile);color:var(--print);font:14px/1.7 var(--song);border-radius:3px;resize:vertical}
+.sc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sc-themes{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.sc-themes button{padding:7px 14px;font:13px var(--sans);color:var(--soft)}
+.sc-themes button[aria-pressed="true"]{background:#122630;color:#fff6e5}
+.sc-primary{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;background:#122630;color:#fff6e5;border-radius:3px;font:13.5px var(--sans)}
+.sc-primary:hover{background:var(--rust)}
+#sc-status{color:var(--rust);font:12.5px var(--sans)}
+
+/* Homepage Asymmetric Editorial Portal Band */
+#portal{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;margin-top:8px;margin-bottom:10px}
+.portal-museum{position:relative;overflow:hidden;border-radius:4px;background:linear-gradient(115deg,#07131ef2 0%,#0f2334d9 52%,#142838aa 100%),url(sky.jpg) center/cover;color:#f7f1e3;padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:1px solid #2b4454}
+.portal-museum em{font:italic 500 20px/1 Orbit,Georgia,serif;color:#e8c783}
+.portal-museum h3{font:600 clamp(24px,2.3vw,34px)/1.35 var(--song);margin:10px 0 8px;letter-spacing:.08em}
+.portal-museum p{margin:0 0 20px;color:#cbd7df;font:14.5px/1.85 var(--song);max-width:34em}
+.portal-museum .pm-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.portal-museum a{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border:1px solid rgba(232,199,131,.42);border-radius:3px;color:#f8eed6;text-decoration:none;font:13.5px var(--sans);transition:background .2s,color .2s,border-color .2s}
+.portal-museum a.pm-main{background:#f0dcad;color:#10222d;border-color:#f0dcad;font-weight:500}
+.portal-museum a:hover{background:#e8c783;color:#0e1d27;border-color:#e8c783}
+.portal-side{display:grid;gap:14px}
+#portal button.portal-tile{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:20px 22px;background:var(--tile);border:1px solid var(--line);border-radius:4px;color:var(--print);width:100%;transition:border-color .2s,transform .2s}
+#portal button.portal-tile:hover{border-color:var(--rust);transform:translateY(-2px)}
+#portal button.portal-tile strong{display:block;font:600 19px/1.35 var(--song);margin:4px 0}
+#portal button.portal-tile small{color:var(--soft);font:13px/1.6 var(--sans)}
+#portal button.portal-tile em{font:italic 500 15px/1 Orbit,Georgia,serif;color:var(--rust)}
+#portal button.portal-tile b{display:inline-flex;align-items:center;gap:6px;font:13px var(--sans);color:var(--rust);border:0;background:none;padding:0;white-space:nowrap}
+
+@media(max-width:960px){
+  .cs-layout{grid-template-columns:1fr}
+  #portal{grid-template-columns:1fr}
+}
+@media(max-width:610px){
+  .portal-museum{padding:22px 20px}
+  .cs-node .cs-label{font-size:15px}
+  .cs-beacon text{font-size:14px}
+}

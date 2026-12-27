@@ -4,6 +4,9 @@ body.night{--stock:#101c21;--tile:#192a30;--line:#dae8eb26;--print:#f5efdb;--sof
 #rail{position:fixed;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff26 transparent;background:linear-gradient(170deg,#122630,#142f38 56%,#0d212c);color:#d8e2e1;z-index:20;transition:width .32s,transform .32s;padding:0 16px;font:14px/1.5 var(--sans)}
 #rail svg,.phonebar svg,#desk button svg{width:18px;height:18px;flex:none}
 #rail button,.phonebar button,.paintActions button,.museum button,#sound,.destination,.find,.bordered,#resume button,.duration,#portal b{display:flex;align-items:center;justify-content:center;gap:11px;white-space:nowrap}
+#rail a.destination-link{text-decoration:none;color:inherit}
+#rail a.destination-link:hover{color:white;background:#ffffff0e}
+#rail a.destination-link small{color:var(--gold);border:1px solid rgba(244,211,150,.38);padding:1px 5px;border-radius:2px;font-size:10px;letter-spacing:.08em}
 #rail :focus-visible,#canvasBox :focus-visible{outline:2px solid var(--gold)}
 #rail button:hover{color:white;background:#ffffff0e}
 .mast,.railtools,.phonebar{display:flex;align-items:center;justify-content:space-between}

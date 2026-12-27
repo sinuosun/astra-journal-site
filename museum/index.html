@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="../mark.svg">
+  <title>ASTRA — 星野 · 永恒博物馆 | Museum of Eternity</title>
+  <meta name="theme-color" content="#091521">
+  <meta name="description" content="悬浮于永恒星海之中的新古典私人艺术博物馆 — 星野手记 Astra 三维典藏空间。">
+  <link rel="preload" href="../editorial.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./museum.css?v=v3">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- WebGL Viewport -->
+  <div id="viewport" aria-label="星野永恒博物馆三维展厅"></div>
+
+  <!-- Stage 1 Loading Curtain -->
+  <div id="curtain" role="status" aria-live="polite">
+    <div class="curtain-inner">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+        <ellipse cx="22" cy="22" rx="20" ry="7.4" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(-35 22 22)"/>
+        <path fill="currentColor" d="M22 3 Q23 20 35 22 Q23 24 22 41 Q21 24 9 22 Q21 20 22 3"/>
+      </svg>
+      <p class="curtain-kicker">ASTRA · MUSEUM OF ETERNITY</p>
+      <h1>星野 · 永恒博物馆</h1>
+      <p class="curtain-sub" id="loading-stage">正在构筑古典石拱与深空星历…</p>
+      <div class="progress-rail" aria-hidden="true"><i id="loading-bar"></i></div>
+      <div class="curtain-fallback">
+        <span>轻量化浏览：</span>
+        <a href="../#gallery">前往二维画廊 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WebGL Unsupported Graceful Fallback -->
+  <div id="webgl-fallback" hidden>
+    <div class="fallback-box">
+      <p class="curtain-kicker">ASTRA · GALLERY ARCHIVE</p>
+      <h2>当前设备暂未开启三维硬件渲染</h2>
+      <p>永恒博物馆需要 WebGL 图形支持。您仍可在古典纸本排版的二维画廊中完整欣赏全部摄影、程序绘图与手记。</p>
+      <div class="fallback-actions">
+        <a class="btn-brass" href="../#gallery">进入二维个人画廊</a>
+        <a class="btn-ghost" href="../">返回星野手记首页</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Chrome: Micro Brand Lockup & Restrained Museum Controls -->
+  <header id="hud-top" class="hud-chrome">
+    <div class="hud-brand">
+      <a href="../" class="astra-home" title="返回星野手记博客" aria-label="返回星野手记博客">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <ellipse cx="22" cy="22" rx="20" ry="7.4" fill="none" stroke="currentColor" stroke-width="1.3" transform="rotate(-35 22 22)"/>
+          <path fill="currentColor" d="M22 4 Q23 20 35 22 Q23 24 22 40 Q21 24 9 22 Q21 20 22 4"/>
+        </svg>
+        <span>Astra</span>
+      </a>
+      <i class="brass-sep" aria-hidden="true"></i>
+      <div class="hall-indicator" aria-live="polite">
+        <span class="hall-roman" id="hall-roman">A</span>
+        <div>
+          <strong id="hall-zh">永恒之门</strong>
+          <em id="hall-en">The Threshold</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-tools" role="toolbar" aria-label="空间导览工具">
+      <button type="button" id="btn-tour" class="hud-btn" aria-pressed="false" title="自动导览 (G)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none"/></svg>
+        <span>自动导览</span>
+      </button>
+      <button type="button" id="btn-map" class="hud-btn" aria-expanded="false" title="建筑平面小地图 (M)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3,6 9,3 15,6 21,3 21,18 15,21 9,18 3,21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        <span>平面图</span>
+      </button>
+      <button type="button" id="btn-settings" class="hud-btn" aria-expanded="false" title="画质与空间设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+        <span id="quality-label">标准</span>
+      </button>
+      <button type="button" id="btn-reset" class="hud-btn icon-only" title="重置当前位置 (R)" aria-label="重置当前位置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3,3 3,8 8,8"/></svg>
+      </button>
+      <button type="button" id="btn-photo" class="hud-btn icon-only" title="纯享建筑摄影模式 / 隐藏界面 (H)" aria-label="隐藏界面进入纯享摄影模式">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <button type="button" id="btn-fullscreen" class="hud-btn icon-only" title="全屏沉浸 (F)" aria-label="切换全屏">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+      </button>
+      <a href="../#gallery" class="hud-btn ghost-link" title="切换至二维轻量画廊">
+        <span>二维画廊</span>
+      </a>
+      <a href="../" class="hud-btn return-link" title="返回星野手记博客">
+        <span>返回博客</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Pure Photography Mode Restore Pill -->
+  <button type="button" id="btn-exit-photo" hidden aria-label="恢复导览界面">
+    <span>显示导览界面 · H</span>
+  </button>
+
+  <!-- Intro Skip Prompt -->
+  <button type="button" id="btn-skip-intro" hidden>跳过序幕运镜 · Space</button>
+
+  <!-- Proximity Micro-Prompt (Near Painting / Folio / Telescope) -->
+  <button type="button" id="proximity-pill" hidden aria-live="polite">
+    <span class="prox-roman" id="prox-roman">I</span>
+    <span class="prox-title" id="prox-title">《罗讷河上的星夜》</span>
+    <span class="prox-hint">点击赏析</span>
+  </button>
+
+  <!-- Guided Tour Subtitle Banner -->
+  <aside id="tour-banner" hidden aria-live="polite">
+    <div class="tour-meta">
+      <span id="tour-step">01 / 08</span>
+      <strong id="tour-title">星穹大厅</strong>
+      <button type="button" id="btn-stop-tour" aria-label="结束自动导览">结束导览 ×</button>
+    </div>
+    <p id="tour-caption"></p>
+  </aside>
+
+  <!-- Architectural Mini-Map Popover -->
+  <aside id="minimap-panel" class="floating-panel" hidden aria-label="博物馆建筑总平面小地图">
+    <div class="panel-head">
+      <div>
+        <em>ARCHITECTURAL PLAN</em>
+        <strong>空间平面与快速传送</strong>
+      </div>
+      <button type="button" id="btn-close-map" aria-label="关闭平面图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="minimap-stage">
+      <svg id="minimap-svg" viewBox="-36 -82 72 134" aria-label="博物馆平面动线图">
+        <!-- F. Terrace -->
+        <path d="M -10 -66 A 10 10 0 0 1 10 -66 Z" class="mm-zone" data-tp="terrace"/>
+        <!-- C. Gallery -->
+        <rect x="-6.6" y="-66" width="13.2" height="48" class="mm-zone" data-tp="gallery"/>
+        <!-- B. Atrium -->
+        <circle cx="0" cy="0" r="18" class="mm-zone" data-tp="atrium"/>
+        <circle cx="0" cy="0" r="5.6" class="mm-gold"/>
+        <!-- D. Archive (East +X) -->
+        <circle cx="24.5" cy="0" r="6.4" class="mm-zone" data-tp="archive"/>
+        <!-- E. Cinema (West -X) -->
+        <rect x="-30.4" y="-5.9" width="12.2" height="11.8" class="mm-zone" data-tp="cinema"/>
+        <!-- A. Portico & Star-Bridge -->
+        <rect x="-10.5" y="18" width="21" height="6" class="mm-zone" data-tp="threshold"/>
+        <rect x="-4.2" y="24" width="8.4" height="24" class="mm-zone" data-tp="threshold"/>
+
+        <!-- Labels -->
+        <text x="0" y="-70.5" class="mm-txt">观星台</text>
+        <text x="0" y="-41" class="mm-txt">记忆长廊</text>
+        <text x="0" y="2" class="mm-txt">星穹大厅</text>
+        <text x="24.5" y="1.5" class="mm-txt">档案馆</text>
+        <text x="-24.3" y="1.5" class="mm-txt">剧场</text>
+        <text x="0" y="37" class="mm-txt">永恒之门</text>
+
+        <!-- Live Visitor Marker & View Cone -->
+        <g id="mm-player" transform="translate(0, 42)">
+          <polygon points="0,0 -5.5,-13 5.5,-13" class="mm-cone"/>
+          <circle cx="0" cy="0" r="2.2" class="mm-dot"/>
+        </g>
+      </svg>
+    </div>
+    <p class="panel-footnote">点击平面图任一展厅可直接平滑前往 · 二层回廊可由大厅两侧弧形石阶步行登临</p>
+  </aside>
+
+  <!-- Quality, Accessibility & Architectural Inspection Popover -->
+  <aside id="settings-panel" class="floating-panel" hidden aria-label="渲染画质与无障碍设置">
+    <div class="panel-head">
+      <div>
+        <em>ATELIER &amp; RENDERING</em>
+        <strong>画质档位与空间选项</strong>
+      </div>
+      <button type="button" id="btn-close-settings" aria-label="关闭设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="setting-row">
+      <span>渲染画质预设</span>
+      <div class="seg-group" role="group" aria-label="画质档位">
+        <button type="button" data-quality="auto">自动</button>
+        <button type="button" data-quality="eco">节能</button>
+        <button type="button" data-quality="balanced" aria-pressed="true">标准</button>
+        <button type="button" data-quality="high">精致</button>
+        <button type="button" data-quality="photo">摄影</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span>时间的光影</span>
+      <div class="seg-group" role="group" aria-label="天光氛围">
+        <button type="button" data-circadian="auto">自动</button>
+        <button type="button" data-circadian="nocturne" aria-pressed="true">子夜</button>
+        <button type="button" data-circadian="dawn">破晓</button>
+        <button type="button" data-circadian="dusk">黄昏</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span>仅看实拍星空</span>
+      <button type="button" id="toggle-sky" class="switch-btn" aria-pressed="false" aria-label="仅看实拍星空，隐藏带环行星和引导星">关闭</button>
+    </div>
+    <div class="setting-row">
+      <span>减少动态与缓动效果</span>
+      <button type="button" id="toggle-reduced-motion" class="switch-btn" aria-pressed="false">关闭</button>
+    </div>
+    <div class="setting-row">
+      <span>建筑素模检视 (白模模式)</span>
+      <button type="button" id="toggle-whitebox" class="switch-btn" aria-pressed="false">关闭</button>
+    </div>
+    <div class="setting-row">
+      <span>实时渲染遥测数据</span>
+      <output id="perf-readout" class="perf-nums">-- FPS · -- Draws</output>
+    </div>
+    <p class="sky-source">银河全景 · <a href="https://www.eso.org/public/images/eso0932a/" target="_blank" rel="noopener noreferrer">ESO/S. Brunier</a> · 2009<br>调整色调和朝向 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+    <div class="controls-guide">
+      <div><kbd>W A S D</kbd> 漫步行走</div>
+      <div><kbd>拖拽画面</kbd> 环顾凝视</div>
+      <div><kbd>点击地面</kbd> 缓步前往</div>
+      <div><kbd>点击作品</kbd> 近距赏析</div>
+    </div>
+    <div class="mobile-quick-links">
+      <button type="button" id="btn-mobile-reset" class="btn-ghost">重置当前位置</button>
+      <a href="../#gallery" class="btn-ghost">二维画廊 ↗</a>
+      <a href="../" class="btn-brass">返回手记</a>
+    </div>
+  </aside>
+
+  <!-- Artwork / Archival Folio Close-Inspection Placard -->
+  <aside id="placard-drawer" hidden aria-label="展品详览铭牌">
+    <div class="placard-card">
+      <div class="placard-top">
+        <span class="placard-roman" id="placard-roman">I</span>
+        <span class="placard-meta" id="placard-date">2026</span>
+        <button type="button" id="btn-close-placard" aria-label="退出近距离欣赏并返回原位">返回漫游 ×</button>
+      </div>
+      <h2 id="placard-title">作品标题</h2>
+      <p class="placard-sub" id="placard-sub"></p>
+      <hr class="brass-rule">
+      <p class="placard-body" id="placard-body"></p>
+      <p class="placard-medium" id="placard-medium"></p>
+
+      <!-- Multi-Plate Album Switcher (when exhibit has >1 files) -->
+      <div id="placard-album-nav" class="album-nav" hidden>
+        <button type="button" id="album-prev">← 上一幅</button>
+        <span id="album-count">1 / 4</span>
+        <button type="button" id="album-next">下一幅 →</button>
+      </div>
+
+      <div id="gallery-sequence" aria-label="循光导览站点" hidden>
+        <button type="button" class="btn-ghost">← 上一站</button>
+        <output aria-live="polite"></output>
+        <button type="button" class="btn-ghost">下一站 →</button>
+      </div>
+      <div class="placard-actions">
+        <button type="button" id="btn-open-original" class="btn-brass">查看高清原图</button>
+        <button type="button" id="btn-open-essay" class="btn-ghost" hidden>阅读相关手记 →</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- High-Resolution Original Artwork & Archival Essay Modal -->
+  <dialog id="archive-modal" aria-labelledby="modal-heading">
+    <div class="modal-topbar">
+      <span id="modal-kicker">ASTRA ARCHIVE</span>
+      <button type="button" id="btn-close-modal" aria-label="关闭窗口"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div id="modal-content"></div>
+  </dialog>
+
+  <!-- Mobile Left Virtual Thumbpad (Shown automatically on touch viewports) -->
+  <div id="touch-pad" aria-hidden="true">
+    <div class="touch-ring">
+      <div class="touch-knob" id="touch-knob"></div>
+    </div>
+    <small>滑动行走</small>
+  </div>
+
+  <button class="hud-btn hud-chrome" id="btn-ephemeris" type="button" hidden>星历共鸣</button>
+  <button class="hud-btn hud-chrome" id="btn-fresco" type="button" hidden>穹顶图录</button>
+  <dialog id="fresco-book" aria-labelledby="fresco-title">
+    <div class="fresco-head"><span>仰观 · 穹顶图录</span><button type="button" aria-label="关闭图录" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="fresco-art"><img alt=""></div>
+    <div class="fresco-foot">
+      <button type="button" aria-label="上一幅">‹</button>
+      <div aria-live="polite">
+        <h2 id="fresco-title"></h2>
+        <p id="fresco-people"></p>
+        <p id="fresco-line"></p>
+      </div>
+      <button type="button" aria-label="下一幅">›</button>
+    </div>
+  </dialog>
+
+  <dialog id="gallery-guide" aria-labelledby="gallery-guide-title">
+    <header><h2 id="gallery-guide-title">循光看三幅画</h2><button type="button" aria-label="关闭策展导览"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
+    <ol></ol>
+  </dialog>
+
+  <!-- Bottom Collapsible Minimal Hall Quick-Navigation Bar -->
+  <nav id="hud-bottom" class="hud-chrome" aria-label="展厅快速导航">
+    <div class="hall-strip" id="hall-strip">
+      <button type="button" data-hall="threshold" aria-current="true"><i>A</i><span>永恒之门</span></button>
+      <button type="button" data-hall="atrium"><i>B</i><span>星穹大厅</span></button>
+      <button type="button" id="btn-zenith" title="天高地迥，觉宇宙之无穷"><i>✧</i><span>仰望星穹</span></button>
+      <button type="button" data-hall="mezzanine"><i>B·II</i><span>二层回廊</span></button>
+      <button type="button" data-hall="gallery"><i>C</i><span>记忆长廊</span></button>
+      <button type="button" id="btn-gallery-guide"><span>策展导览</span></button>
+      <button type="button" data-hall="archive"><i>D</i><span>时间档案馆</span></button>
+      <button type="button" data-hall="cinema"><i>E</i><span>星海剧场</span></button>
+      <button type="button" data-hall="terrace"><i>F</i><span>观星露台</span></button>
+    </div>
+    <button type="button" id="btn-fold-bottom" aria-label="收起或展开底部展厅栏" title="收起或展开底部导览">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6,9 12,15 18,9"/></svg>
+    </button>
+  </nav>
+
+  <a id="sky-credit" href="https://www.eso.org/public/images/eso0932a/" target="_blank" rel="noopener noreferrer" title="银河全天摄影 · The Milky Way panorama · 2009 · CC BY 4.0 · 已调整色调和朝向">ESO/S. Brunier</a>
+
+  <!-- Load existing public journal entries (`window.journalEntries`) dynamically -->
+  <script src="../posts.js"></script>
+  <script type="module" src="./main.js?v=v3"></script>
+</body>
+</html>

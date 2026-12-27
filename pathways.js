@@ -1,15 +1,37 @@
 // Editorial links are keyed on the immutable slug. Skip links to withdrawn articles.
 function buildPathways(i) {
  const part = document.createDocumentFragment()
- const links = typeof connections === 'undefined' ? [] : connections[keys[i]] || []
+ const curated = typeof connections === 'undefined' ? [] : connections[keys[i]] || []
+ const destinations = new Set([keys[i]])
+ const links = []
+ for (const [slug, note] of curated) {
+  if (destinations.has(slug) || !keys.includes(slug)) continue
+  destinations.add(slug)
+  links.push([slug, note])
+ }
+ // New public articles can find peers before any editorial links are written.
+ for (const post of journalEntries) {
+  if (links.length >= 2) break
+  if (post.category !== posts[i][1] || destinations.has(post.slug)) continue
+  destinations.add(post.slug)
+  links.push([post.slug, excerpt(post.body)])
+ }
  for (const [slug, note] of links) {
   const index=keys.indexOf(slug)
   if(index<0||index===i)continue
   const [name,tag,,file]=posts[index]
-  const row=document.createElement('button')
+  const row=document.createElement('a')
+  row.href='#post/' + slug
   row.className='next-reading'
-  row.innerHTML=`<img loading="lazy" alt="" src="${file}.jpg"><span><small>${escapeText(tag)}</small><strong>${escapeText(name)}</strong><em>${escapeText(note)}</em></span><svg viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6"/></svg>`
-  row.onclick=()=>read(index)
+  const cov = file ? (file.includes('/') ? file : file + '.jpg') : ''
+  row.innerHTML=`${cov?`<img loading="lazy" alt="" src="${escapeText(cov)}">`:''}<span><small>${escapeText(tag)}</small><strong>${escapeText(name)}</strong><em>${escapeText(note)}</em></span><svg viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6"/></svg>`
+  row.onclick=event=>{
+   if(event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return
+   event.preventDefault()
+   read(index)
+   body.querySelector('h2').tabIndex=-1
+   body.querySelector('h2').focus({preventScroll:true})
+  }
   part.append(row)
  }
  if(part.childElementCount){

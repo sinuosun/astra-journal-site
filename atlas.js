@@ -67,6 +67,9 @@
       $('.aa-copy h3').textContent = title
       $('.aa-place span').textContent = place
       $('.aa-copy p').textContent = story
+      $('.aa-notes .light-time-badge')?.remove()
+      const lt = window.lightTimeMarkup?.(file)
+      if(lt) $('.aa-copy').insertAdjacentHTML('afterend', lt)
       $('.aa-source').href = href
       $('.aa-source span').textContent = credit
       $('.aa-source').setAttribute('aria-label', '查看影像来源（新窗口） '+credit)

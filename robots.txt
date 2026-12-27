@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sinuosun.github.io/astra-journal-site/sitemap.xml

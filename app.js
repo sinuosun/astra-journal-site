@@ -16,7 +16,11 @@ const credits=[
 ]
 credits.push(['暗淡蓝点','NASA / JPL-Caltech','https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/'],['地出','NASA / Bill Anders','https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/'],['罗讷河上的星夜','Vincent van Gogh · 1888','https://www.musee-orsay.fr/en/artworks/la-nuit-etoilee-78696'])
 const coverNames=['1','carina','3','sky','rings','galaxy','dot','earth','rhone']
-const media=journalEntries.map(p=>credits[coverNames.indexOf(p.cover)])
+const coverSrc=c=>!c?'':(c.includes('/')||/\.\w+$/.test(c)?c:c+'.jpg')
+const media=journalEntries.map(p=>{
+ const idx=coverNames.indexOf(p.cover)
+ return idx>=0?credits[idx]:[p.title||'文章封面',p.origin==='personal'?'作者个人拍摄/上传':'Astra · 文章图版']
+})
 const get=k=>{try{return localStorage.getItem('astra-'+k)}catch{}}
 const put=(k,v)=>{try{localStorage.setItem('astra-'+k,v)}catch{}}
 function loadStars(){
@@ -67,11 +71,12 @@ function filter(type){
  })
  $$('.filters button').forEach(b=>{let active=b.textContent===type;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)})
  alignTab()
- $('#journalTotal').textContent=String(posts.filter(p=>type==='全部'||p[1]===type).length).padStart(2,'0')
- $('.grid').innerHTML=posts.map(([title,t,date,img,copy],i)=>type==='全部'||type===t?`<article style="--delay:${Math.min(i,6)*35}ms">
- <button class="card" onclick="read(${i})"><div class="photo"><img loading="lazy" src="${img}.jpg" alt=""><b>${escapeText(t)}</b></div>
+ const matched=posts.filter(p=>type==='全部'||p[1]===type)
+ $('#journalTotal').textContent=String(matched.length).padStart(2,'0')
+ $('.grid').innerHTML=posts.length?posts.map(([title,t,date,img,copy],i)=>type==='全部'||type===t?`<article style="--delay:${Math.min(i,6)*35}ms">
+ <button class="card" onclick="read(${i})">${img?`<div class="photo"><img loading="lazy" src="${escapeText(coverSrc(img))}" alt=""><b>${escapeText(t)}</b></div>`:''}
  <div class="postmeta"><span>${escapeText(t)}</span><time>${journalEntries[i].date.replaceAll('-', '.')}</time></div><h3>${escapeText(title)}</h3><p>${escapeText(excerpt(copy))}</p><small class="duration">${icon('clock')}${Math.max(1,Math.ceil(copy.length/400))} 分钟阅读</small></button>
- <button class="bookmark" data-save="${i}" onclick="toggleStar(${i})">${starIcon}</button></article>`:'').join('')
+ <button class="bookmark" data-save="${i}" onclick="toggleStar(${i})">${starIcon}</button></article>`:'').join(''):`<div class="ps-empty" style="grid-column:1/-1"><h3>特刊栏目前还没有公开长文。</h3><p>可以先从上方的随笔、照片或一篇草稿开始记录自己的日子。</p></div>`
  sync()
 }
 // Painted stars measured on the uncropped 900 by 695 reference.
@@ -82,6 +87,10 @@ function guideStars(){
  $('#guide span:last-child').textContent=enabled?'收起标记':'点星读文'
 }
 function sky(map=false){
+ if(!posts.length){
+  if($('#guide')) $('#guide').hidden=true
+  return ''
+ }
  const coords=(map?mapCoords:positions).slice(0,posts.length)
  const path=coords.map(p=>p.join(',')).join(' ')+(coords.length>2?' '+coords[2].join(','):'')
  return `<div class="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${map?path:[0,3,1,5,2,4,3].map(i=>coords[i]).filter(Boolean).join(' ')}"/></svg>`+
@@ -106,7 +115,7 @@ function preview(el){
  if(modal.open||viewer.open)return
  hidePeek();anchor=el;el.classList.add('selected')
  let i=+el.dataset.index,[title,t,date,img]=posts[i],r=el.getBoundingClientRect()
- peek.innerHTML=`<img src="${img}.jpg" alt=""><span><small>${escapeText(t)}　·　${date}</small>${escapeText(title)}</span>`
+ peek.innerHTML=`${img?`<img src="${escapeText(coverSrc(img))}" alt="">`:''}<span><small>${escapeText(t)}　·　${date}</small>${escapeText(title)}</span>`
  peek.hidden=false
  peek.style.left=Math.max(10,Math.min(document.documentElement.clientWidth-peek.offsetWidth-10,r.left+24-peek.offsetWidth/2))+'px'
  peek.style.top=((innerWidth<681?Math.max(62,r.bottom):r.bottom-1))+'px'
@@ -146,22 +155,38 @@ function rows(test){
 }
 function panel(t,restore=false){
  origin=t
- if(t==='关于')show(t,'<h2>你好，我是 Astra。</h2><p>我用代码画星空，也写关于设计、宇宙和日常生活的短文。</p><p>首页是梵高在 1888 年画的《罗讷河上的星夜》。画中的星星会指向最近的手记。点击画中的「点星读文」，就能看见它们。收藏文章，就能在星图里留下一颗金色的星。</p><p>观星台里也有来自真实太空的光。选中影像下方的署名，可以打开原始资料。</p><button class="save" onclick="modal.close();visit(&quot;atlas&quot;)">进入观星台</button>')
+ if(t==='关于')show(t,'<h2>你好，我是 Astra。</h2><p>这里收存一些尚未被时间带走的东西。我用代码画星空，也写关于设计、宇宙和日常生活的短文。</p><p>首页是梵高在 1888 年画的《罗讷河上的星夜》。画中的六颗星指向六篇手记；收藏文章，它就会在「我的收藏」与「记忆星图」里亮起金色。</p><p>如果愿意多走几步，还可以推开青铜大门，进入悬浮于真实银河下的三维永恒博物馆。</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="save" onclick="modal.close();visit(&quot;constellation&quot;)">打开记忆星图</button><button class="save" onclick="modal.close();visit(&quot;atlas&quot;)">进入观星台</button><a class="save" style="text-decoration:none;color:inherit" href="./museum/">步入永恒博物馆 3D ↗</a></div>')
  if(t==='搜索文章'){
- show(t,'<input type="search" placeholder="试试「极光」或「设计 星云」" aria-label="关键词"><div id="found" aria-live="polite"></div><div id="results"></div>')
+ show(t,'<input type="search" placeholder="搜索手记、标签、观星档案或 3D 展厅（如「极光」「穹顶」）" aria-label="全站检索"><div id="found" aria-live="polite"></div><div id="results"></div>')
  const input=$('input')
  input.value=query
+ const quickPlaces=[
+  {title:'星穹大厅 · 永恒天球仪',kind:'3D 展厅',sub:'永恒博物馆中央大厅',href:'./museum/?hall=atrium',img:'sky'},
+  {title:'记忆长廊 · 循光看三幅画',kind:'3D 展厅',sub:'卢浮宫式酒红长廊',href:'./museum/?hall=gallery',img:'rhone'},
+  {title:'穹顶壁画《仰观》',kind:'3D 展厅',sub:'诗与天 · 观与测 · 弦与律 · 规与度',href:'./museum/?hall=atrium&view=zenith',img:'carina'},
+  {title:'时间档案馆',kind:'3D 展厅',sub:'胡桃木螺旋梯与手记卷册',href:'./museum/?hall=archive',img:'1'},
+  {title:'观星露台 · 黄铜望远镜',kind:'3D 展厅',sub:'悬空石栏杆与银河全景',href:'./museum/?hall=terrace',img:'3'},
+  {title:'记忆星图 · Constellation',kind:'站内导航',sub:'文章与展厅关联网络',route:'constellation',img:'galaxy'}
+ ]
  input.oninput=()=>{
   query=input.value
   const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean)
   const indices=[]
-  $('#results').innerHTML=rows((p,i)=>{
-   if(!terms.every(term=>[p[0],p[1],p[4]].join(' ').toLowerCase().includes(term)))return false
-   indices.push(i);return true
-  })
-  $('#found').textContent=indices.length+' 篇文章'
-  $$('#results .row').forEach((row,j)=>{
-   if(!terms.length)return
+  const articleHtml=posts.map(([title,t,date,img],i)=>{
+   const hay=[title,t,posts[i][4],(journalEntries[i].tags||[]).join(' '),journalEntries[i].subtitle||''].join(' ').toLowerCase()
+   if(!terms.every(term=>hay.includes(term)))return ''
+   indices.push(i)
+   return `<button class="row flex" onclick="read(${i})">${img?`<img src="${escapeText(coverSrc(img))}" alt="">`:''}<span>${escapeText(title)}<small>手记 · ${escapeText(t)}${saved.has(i)?' · 已收藏':''}</small></span><time>${date}</time></button>`
+  }).join('')
+  const matchedPlaces=terms.length?quickPlaces.filter(q=>terms.every(term=>(q.title+' '+q.sub+' '+q.kind).toLowerCase().includes(term))):[]
+  const placeHtml=matchedPlaces.map((q,k)=>q.href
+    ? `<a class="row flex" style="text-decoration:none" href="${q.href}"><img src="${q.img}.jpg" alt=""><span>${escapeText(q.title)}<small>${q.kind} · ${escapeText(q.sub)}</small></span><time>前往 ↗</time></a>`
+    : `<button class="row flex" onclick="modal.close();visit('${q.route}')"><img src="${q.img}.jpg" alt=""><span>${escapeText(q.title)}<small>${q.kind} · ${escapeText(q.sub)}</small></span><time>前往</time></button>`
+  ).join('')
+  $('#results').innerHTML=(articleHtml+placeHtml)||'<p>没有匹配的内容，试试「极光」「设计」「穹顶」或「星图」。</p>'
+  $('#found').textContent=(indices.length+matchedPlaces.length)+' 条结果'
+  $$('#results button.row').forEach((row,j)=>{
+   if(!terms.length||j>=indices.length)return
    const post=posts[indices[j]],copy=post[4].replace(/\n/g,' ')
    const term=terms.find(k=>copy.toLowerCase().includes(k)&&!post[0].includes(k))||terms.find(k=>copy.toLowerCase().includes(k))
    if(term){
@@ -196,6 +221,7 @@ function panel(t,restore=false){
  input.oninput();input.focus()
  input.onkeydown=e=>{
   if(e.isComposing)return
+  if(e.key==='Escape'){e.preventDefault();modal.close();return}
   if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('#results .row')?.click()}
   if(e.key==='ArrowDown'){e.preventDefault();$('#results .row')?.focus()}
  }
@@ -223,21 +249,23 @@ function typeset(delta=0){
 function progress(){let max=modal.scrollHeight-modal.clientHeight;$('#progress').style.width=(max>0?100*modal.scrollTop/max:100)+'%'}
 modal.onscroll=progress
 function read(i){
-
-
+ if(!posts[i])return
  if(origin&&article<0)returnTop=modal.scrollTop
- const [title,t,date,img,copy]=posts[i],next=(i+1)%posts.length
- show(t,`<div class="meta">ASTRA　 /　${journalEntries[i].date.replaceAll('-', '.')}　·　约 ${Math.max(1,Math.ceil(copy.length/400))} 分钟</div><h2>${escapeText(title)}</h2>
- <button class="expand" onclick="observe(${i},true)" aria-label="放大查看${media[i][0]}"><img src="${img}.jpg" alt="${media[i][0]}"><span><svg viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></span></button>
- <small class="byline">${media[i][2]?'<a href="'+media[i][2]+'" target="_blank" rel="noopener">'+media[i][1]+' ↗</a>':media[i][1]}</small>
+ const [title,t,date,img,copy]=posts[i],next=posts.length>1?(i+1)%posts.length:-1
+ const mEntry=media[i]||[title,'']
+ const covMarkup=img?`<button class="expand" onclick="observe(${i},true)" aria-label="放大查看${escapeText(mEntry[0])}"><img src="${escapeText(coverSrc(img))}" alt="${escapeText(mEntry[0])}"><span><svg viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></span></button>
+ <small class="byline">${mEntry[2]?'<a href="'+mEntry[2]+'" target="_blank" rel="noopener">'+mEntry[1]+' ↗</a>':escapeText(mEntry[1])}</small>`:'<small class="byline"></small>'
+ const updText=journalEntries[i].updated?'　·　修改于 '+journalEntries[i].updated.replaceAll('-','.'):''
+ show(t,`<div class="meta">ASTRA　 /　${journalEntries[i].date.replaceAll('-', '.')}${updText}　·　约 ${Math.max(1,Math.ceil(copy.length/400))} 分钟</div><h2>${escapeText(title)}</h2>
+ ${covMarkup}
  ${journalEntries[i].html}
  <div class="end"><button class="save" data-save="${i}" onclick="toggleStar(${i})"></button></div>
- <button class="row flex" onclick="read(${next})"><img src="${posts[next][3]}.jpg" alt=""><span><small>下一篇</small>${escapeText(posts[next][0])}</span></button>`)
+ ${next>=0?`<button class="row flex" onclick="read(${next})">${posts[next][3]?`<img src="${escapeText(coverSrc(posts[next][3]))}" alt="">`:''}<span><small>下一篇</small>${escapeText(posts[next][0])}</span></button>`:''}`)
  article=i;modal.classList.add('reading');recordRead(i)
  if(origin)$('#panel-name').innerHTML='<button onclick="backToList()">返回'+origin+'</button>'
  $('#utilities').innerHTML='<button id="smaller" aria-label="缩小字号" onclick="typeset(-2)">A−</button><button id="larger" aria-label="放大字号" onclick="typeset(2)">A+</button><button id="tone" onclick="theme=theme===\'纸白\'?\'夜色\':\'纸白\';typeset()"></button>'
  sync();typeset();
-$('.expand img').onload=progress
+const expImg=$('.expand img'); if(expImg) expImg.onload=progress
 }
 const stage=$('#stage'),target=$('#target'),film=$('.film')
 let selected=0,zoom=1,px=0,py=0
@@ -275,7 +303,7 @@ function observe(i,detail=false){
  $('#object').textContent=title
  $('#credit').innerHTML=url?`<a href="${url}" target="_blank" rel="noopener">${credit}</a>`:credit
  $$('.film button').forEach((el,j)=>el.setAttribute('aria-pressed',j===selected))
- target.alt=title;target.src=(single?(i<0?"rhone":posts[i][3]):file)+'.jpg'
+ target.alt=title;target.src=single?(i<0?'rhone.jpg':coverSrc(posts[i][3])):(file+'.jpg')
  if(!reduce)$('.caption>div').animate([{opacity:0,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:480})
  zoom=1;px=0;py=0;paint()
  if(!reduce)target.animate([{opacity:.1,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)'}],{duration:440})

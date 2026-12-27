@@ -4,7 +4,7 @@
   --paper:#fff6e4;
   --ink:#152632;
   --ochre:#f3d79c;
-  height:clamp(434px,min(43vw,63svh),680px);
+  height:clamp(340px,min(34vw,52svh),475px);
   background:#081822;
   color:var(--paper);
   border-radius:0;
@@ -35,22 +35,29 @@
 #canvasBox #stars.guided .star::after{scale:1.35;opacity:1}
 #canvasBox #paintingLabel{
   position:absolute;left:6cqw;top:44%;transform:translateY(-50%);
-  text-shadow:0 2px 18px #05101766;
+  text-shadow:0 2px 18px #05101788;
 }
 #paintingLabel .overline{display:flex;align-items:center;gap:16px;color:var(--ochre);font:italic 500 clamp(23px,2.45cqw,36px)/1 Orbit,Georgia,serif}
 #paintingLabel .overline::before{display:none}
 #paintingLabel .overline small{font:500 11px/1 var(--sans);letter-spacing:.31em}
 #paintingLabel .overline i{width:40px;height:1px;background:currentColor;opacity:.76}
 .issue-name{display:flex;align-items:center;gap:.45em;margin:clamp(17px,2.1cqw,32px) 0 18px}
-#paintingLabel .issue-name h1{color:var(--paper);font:500 clamp(48px,7.3cqw,100px)/1.1 var(--song);letter-spacing:.09em;margin:0}
+#paintingLabel .issue-name h1{color:var(--paper);font:500 clamp(48px,7.3cqw,100px)/1.1 var(--song);letter-spacing:.09em;margin:0;opacity:1}
+#paintingLabel .issue-name h1 span{animation:none!important;opacity:1!important;filter:none!important}
 #paintingLabel .issue-seal{flex:none;align-self:flex-end;margin-bottom:1%;height:clamp(30px,3.9cqw,51px);width:auto;stroke:none;rotate:3deg}
 #paintingLabel>p{font:400 clamp(15px,1.55cqw,20px)/1.8 var(--song);letter-spacing:.12em;color:#fff6e7}
 #paintingLabel .paintActions{display:flex;align-items:center;gap:28px;margin-top:clamp(25px,3cqw,45px)}
 #paintingLabel .paintActions button{
   height:46px;gap:14px;font:500 14px var(--sans);letter-spacing:.085em;
-  background:none;color:var(--paper);padding:0;border:none;border-radius:2px;backdrop-filter:none
+  background:none;color:var(--paper);padding:0;border:none;border-radius:2px;backdrop-filter:none;opacity:1
 }
-#paintingLabel .paintActions .issue-open{padding:0 21px;background:#f5e6c6;color:var(--ink)}
+#paintingLabel .paintActions .issue-open{padding:0 21px;background:#f5e6c6;color:#142530;font-weight:600}
+@media(max-width:610px){
+  #canvasBox .plate-strip{inset:auto 6cqw 17px;align-items:start;flex-direction:column;gap:4px}
+  #canvasBox #paintingLabel{inset:auto auto 136px 6cqw;transform:none;width:calc(100% - 12cqw)}
+  #canvasBox #paintingLabel .paintActions{display:flex;flex-wrap:wrap;gap:12px}
+  #canvasBox #paintingLabel .paintActions button{opacity:1!important;transform:none!important}
+}
 #paintingLabel .issue-open svg{width:30px;height:14px;transition:transform .3s}
 #paintingLabel .issue-open:hover svg{transform:translateX(5px)}
 #paintingLabel .paintActions .issue-open:hover{background:#fff5de}

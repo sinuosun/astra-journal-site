@@ -85,10 +85,10 @@
     full.title='全屏查看《'+plate.caption+'》'
     full.setAttribute('aria-label',full.title)
     full.hidden=index!==0&&post<0
-    launch.onclick=post>=0?()=>read(post):shufflePost
-    launch.querySelector('span').textContent=post>=0?'阅读本篇':'随机阅读'
-    launch.setAttribute('aria-label',post>=0?'阅读本篇《'+posts[post][0]+'》':'随机阅读')
-    guide.hidden=index!==0
+    launch.onclick=post>=0?()=>read(post):(posts.length?shufflePost:()=>visit('atlas'))
+    launch.querySelector('span').textContent=post>=0?'阅读本篇':(posts.length?'随机阅读':'前往观星台')
+    launch.setAttribute('aria-label',post>=0?'阅读本篇《'+posts[post][0]+'》':(posts.length?'随机阅读':'前往观星台'))
+    guide.hidden=index!==0||!posts.length
     title.textContent=plate.title
     title.setAttribute('aria-label',plate.title)
     text.textContent=plate.line
